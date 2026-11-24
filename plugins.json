@@ -5,32 +5,32 @@
       "plugin_id": "bloem.pastime",
       "display_name": "Pastime",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-pastime",
-      "source_version": "0.4.2",
+      "source_version": "0.5.0",
       "sdk_version": "0.28.0",
       "installation_mode": "ordinary",
       "status": "requires_connection_and_policy",
       "summary": "Syncs playback, history, favourites, watchlist and ratings with Pastime.",
       "requirements": [
-        "Pastime at database schema 63 or later must be deployed before plugin 0.4.2.",
+        "Pastime at database schema 63 or later must be deployed before plugin 0.5.0; the watchlist order needs schema 69.",
         "Set the plugin’s Pastime address to the HTTPS origin people use to open Pastime.",
         "Each profile creates a key on Pastime’s Connect Silo page and pastes it under Silo’s Settings → Watch Providers → Pastime."
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "public",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.4.2",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.4.2/checksums.txt",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.0",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.0/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.4.2/plugin-darwin-arm64",
-          "checksum": "26da2d06c6de38cbbdf05e2bd5d40e7d46f24db4bd832071e2203f28a9930556"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.0/plugin-darwin-arm64",
+          "checksum": "843990af1f818e2988e55ebc5d15775d70846bab4d425243919b5a0131d53c93"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.4.2/plugin-linux-amd64",
-          "checksum": "a5293da90e7ef27a7fd86d3ad7ab6eefcd2a7a46bb30b940165206d80523dfa2"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.0/plugin-linux-amd64",
+          "checksum": "d4445b5b86370144c8c35cc8bd881472d67ef7ba7da0e63ff27a565bf712b65f"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.4.2/plugin-linux-arm64",
-          "checksum": "f0c6207acda02d94d78964c2f1a1294a2a224026fb93a5a8b1c7a50542f5f82b"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.0/plugin-linux-arm64",
+          "checksum": "3b89157ea6427c18ccdc7e1438accaf5124a423993c5760e9177328d6820ebfa"
         }
       }
     },
