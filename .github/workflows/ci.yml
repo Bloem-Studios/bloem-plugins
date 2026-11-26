@@ -12,6 +12,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Check the Forgejo workflow copies
+        # .forgejo/workflows is generated from these workflows: edit them here, then run the script with --write.
+        run: python3 scripts/ci/compare-workflows.py
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
