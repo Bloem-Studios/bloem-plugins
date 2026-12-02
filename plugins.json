@@ -171,7 +171,7 @@
       "status": "requires_trakt_app",
       "summary": "Syncs watch history, resume points, lists, ratings and dropped shows with each profile's Trakt account.",
       "requirements": [
-        "An administrator enters a Trakt API app's client ID and secret (redirect URI urn:ietf:wg:oauth:2.0:oob) in the plugin settings; Trakt reportedly limits creating new API apps to VIP accounts.",
+        "An administrator enters a Trakt API app's client ID and secret (redirect URI urn:ietf:wg:oauth:2.0:oob) in the plugin settings. Creating the app needs no Trakt VIP, only a verified GitHub account connected in Trakt's developer portal.",
         "Each profile signs in to its own Trakt account under Settings → Watch Providers → Trakt with a device code at trakt.tv/activate.",
         "Derived from Silo's archived Trakt plugin v0.2.0 under its own plugin ID; Silo Trakt connections do not carry over."
       ],

@@ -189,7 +189,8 @@ Good to know:
    created at [trakt.tv/oauth/applications](https://trakt.tv/oauth/applications) with
    the redirect URI `urn:ietf:wg:oauth:2.0:oob`. Every profile on the server signs in
    through this one app. Until both are set, the plugin is installed but profiles
-   cannot connect. Trakt reportedly lets only VIP accounts create new API apps.
+   cannot connect. Creating the app is free: Trakt asks for no VIP, only a verified
+   GitHub account connected in its developer portal.
 3. Each person switches to their profile, opens **Settings → Watch Providers**,
    chooses **Trakt** and enters the code they are shown at trakt.tv/activate.
 
