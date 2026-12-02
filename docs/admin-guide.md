@@ -10,7 +10,9 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
 - **Only Bloem's own plugins.** Silo's plugins belong in Silo's catalogs, and Bloem
   servers take them from there directly. Bloem's own copies of Silo's plugins,
   and its own community catalog, are archived; servers use Silo's catalogs for those
-  plugins.
+  plugins. The one exception is Trakt: Silo dropped Trakt support and archived its
+  plugin, so this catalog lists Bloem's build of it, with its source archive in each
+  release.
 - **Programs, not source.** Official binary releases are hosted in this public
   repository; the plugins' source is not. Every plugin is open source (AGPL v3), each
   in its own public repository. Releases are built from each plugin's own source.
@@ -19,8 +21,8 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   version, installation mode, status and prerequisites. `manifest.json` is the
   **feed** for ordinary plugins. Keep them separate.
 
-Pastime 0.5.0, Bookwarehouse ebook requests 0.1.5 and Audiobook requests 0.1.3 are
-in the feed. Bookwarehouse 0.3.12 and S3 storage 0.4.3 are only in the inventory:
+Pastime 0.5.0, Bookwarehouse ebook requests 0.1.5, Audiobook requests 0.1.3 and
+Trakt 0.3.0 are in the feed. Bookwarehouse 0.3.12 and S3 storage 0.4.3 are only in the inventory:
 they use Bloem Server's separate native storage path.
 
 ## Listing a new release
@@ -129,7 +131,7 @@ lowercase SHA-256 checksums and tag prefixes `bookwarehouse-v` and `s3-v`, and e
 release must carry `manifest.json` naming the same plugin ID and version (see
 [how Bloem Server reads the inventory](../README.md#how-bloem-server-reads-the-inventory)).
 `TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites` pins
-`schema_version` 1, exactly five entries and, for each, its source repository under
+`schema_version` 1, exactly six entries and, for each, its source repository under
 `https://github.com/Bloem-Studios/`, source version, SDK version, installation mode,
 status and a nonempty requirements list.
 
@@ -140,8 +142,8 @@ needs that pin for catalog releases too. Pastime 0.5.0 is an ordinary
 `watch_sync_provider.v1` plugin; it needs Pastime at database schema 63 or later,
 and no Bloem host extension. Publishing binaries is not production activation.
 
-`manifest.json` must list exactly `bloem.pastime`, `bloem.requests.audiobooks` and
-`bloem.requests.bookwarehouse`, in that order
+`manifest.json` must list exactly `bloem.pastime`, `bloem.requests.audiobooks`,
+`bloem.requests.bookwarehouse` and `bloem.watchprovider.trakt`, in that order
 (`TestCustomCatalogDoesNotDuplicateSiloOrAdvertiseUnreadyNativePlugins`); native
 storage stays outside the ordinary installer. `TestModuleUsesBloemIdentityAndTaggedSDK`
 requires module `github.com/Bloem-Studios/bloem-plugins`, SDK

@@ -798,6 +798,125 @@
           "checksum": "4046ccb4bcbfdfd9a1e1975ae67e30b904f15261438bf038e3b569d35000b57c"
         }
       }
+    },
+    {
+      "manifest": {
+        "plugin_id": "bloem.watchprovider.trakt",
+        "version": "0.3.0",
+        "checksum": "1001050c195ca0575c9c7e3c22280f681dd083cc7761ed9fe91f82380e129283",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "watch_sync_provider.v1",
+            "id": "trakt",
+            "display_name": "Trakt",
+            "description": "Two-way watch history, resume progress, favorites, watchlist, movie and show ratings, and dropped shows, plus live scrobbling, for Trakt accounts.",
+            "watch_sync_provider": {
+              "auth_methods": [
+                3
+              ],
+              "export_watched": true,
+              "export_unwatched": true,
+              "import_watched": true,
+              "import_progress": true,
+              "supported_media_types": [
+                1,
+                2,
+                3
+              ],
+              "external_id_namespaces": [
+                "imdb",
+                "tmdb",
+                "tvdb"
+              ],
+              "max_batch_size": 100,
+              "import_favorites": true,
+              "export_favorites": true,
+              "remove_favorites": true,
+              "import_watchlist": true,
+              "export_watchlist": true,
+              "remove_watchlist": true,
+              "scrobble_playback": true,
+              "import_ratings": true,
+              "export_ratings": true,
+              "sync_dropped": true
+            }
+          }
+        ],
+        "global_config_schema": [
+          {
+            "key": "app",
+            "title": "Trakt API app",
+            "description": "The Trakt API app this server signs in with. Every profile connection uses it.",
+            "json_schema": "{\"type\":\"object\",\"properties\":{\"client_id\":{\"type\":\"string\"},\"client_secret\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+            "required": true,
+            "admin_form": {
+              "fields": [
+                {
+                  "key": "client_id",
+                  "label": "Client ID",
+                  "description": "Client ID of your Trakt API app.",
+                  "control": 1,
+                  "required": true
+                },
+                {
+                  "key": "client_secret",
+                  "label": "Client secret",
+                  "description": "Client secret of your Trakt API app.",
+                  "control": 3,
+                  "required": true,
+                  "secret": true
+                }
+              ],
+              "submit_label": "Save Trakt app"
+            }
+          }
+        ],
+        "category": "Watch Providers",
+        "presentation": {
+          "display_name": "Trakt",
+          "summary": "Syncs watch history, resume points, lists, ratings and dropped shows with Trakt.",
+          "description_markdown": "Imports watched movies and episodes, resume progress, favorites, the watchlist, movie and show ratings, and dropped shows from Trakt. Exports completed plays, unwatched titles, favorites, watchlist changes, ratings and dropped shows, and sends live playback start, pause and stop events.\n\nBloem Studios' build of the archived Silo Trakt plugin by the Silo-Server project and its contributors.",
+          "setup_markdown": "1. Create an API app at [trakt.tv/oauth/applications](https://trakt.tv/oauth/applications) with the redirect URI `urn:ietf:wg:oauth:2.0:oob`.\n2. Enter its client ID and client secret below. Every profile on the server signs in through this one app.\n3. Each profile connects its own Trakt account under **Settings → Watch Providers** by entering the code it is shown at trakt.tv/activate.",
+          "homepage_url": "https://github.com/Bloem-Studios/bloem-plugins",
+          "source_url": "https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt",
+          "support_url": "https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt",
+          "changelog_url": "https://github.com/Bloem-Studios/bloem-plugins/releases",
+          "publisher_name": "Bloem Studios",
+          "publisher_url": "https://github.com/Bloem-Studios",
+          "license_spdx": "AGPL-3.0-only"
+        }
+      },
+      "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.0/checksums.txt",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.0/plugin-darwin-arm64",
+          "checksum": "2319fb6dec1f2becc63b8a252713b1ab7a0dba0f4945f6c3c5f608bd0e078d08"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.0/plugin-linux-amd64",
+          "checksum": "1001050c195ca0575c9c7e3c22280f681dd083cc7761ed9fe91f82380e129283"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.0/plugin-linux-arm64",
+          "checksum": "bb67560fa8868564822a53c4605536809a37bb4cd321cc2e641129c357dafd34"
+        }
+      }
     }
   ]
 }
