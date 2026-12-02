@@ -38,7 +38,7 @@ other releases listed on this page were built under the Bloem Studios Proprietar
 License and stay under it; their later releases are AGPL v3. This repository publishes the programs and their descriptions; GitHub's
 source archives of it contain only this metadata.
 
-The sixth plugin, [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.0), is Bloem Studios' build of Silo's archived Trakt
+The sixth plugin, [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.1), is Bloem Studios' build of Silo's archived Trakt
 plugin, under the GNU AGPL v3. Its repository is private, so every Trakt release here
 carries its source archive.
 
@@ -84,7 +84,7 @@ flowchart LR
 | [S3 storage 0.4.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.3) | Lets a library read files from one S3 bucket, or from every bucket its keys can list. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64) |
 | [Bookwarehouse ebook requests 0.1.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.5) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Audiobook requests 0.1.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.3) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
-| [Trakt 0.3.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.0) | Syncs each connected profile's watch history, resume points, favourites, watchlist, ratings and dropped shows with its Trakt account, both ways, and scrobbles live playback. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
+| [Trakt 0.3.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.1) | Syncs each connected profile's watch history, resume points, favourites, watchlist, ratings and dropped shows with its Trakt account, both ways, and scrobbles live playback. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 
 ## Installing the plugins
 
@@ -185,13 +185,16 @@ Good to know:
 ### Trakt
 
 1. Install **Trakt** from the Catalog tab.
-2. In its settings, enter the **Client ID** and **Client secret** of a Trakt API app,
-   created at [trakt.tv/oauth/applications](https://trakt.tv/oauth/applications) with
-   the redirect URI `urn:ietf:wg:oauth:2.0:oob`. Every profile on the server signs in
-   through this one app. Until both are set, the plugin is installed but profiles
-   cannot connect. Creating the app is free: Trakt asks for no VIP, only a verified
-   GitHub account connected in its developer portal.
-3. Each person switches to their profile, opens **Settings → Watch Providers**,
+2. Create a Trakt API app in Trakt's [developer portal](https://developer.trakt.tv/apps).
+   It is free: Trakt asks for no VIP, only a verified GitHub account. The form needs a
+   redirect URI that the plugin never uses; `urn:ietf:wg:oauth:2.0:oob` or any `https://`
+   address of yours works. A Development app lets only you and up to 16 people you invite
+   sign in; request Production access on the app's page to open it to everyone.
+3. In the plugin's settings, enter the app's **Client ID**, and its **Client secret**
+   only if Trakt issued one (new apps get none). Every profile on the server signs in
+   through this one app. Until the client ID is set, the plugin is installed but
+   profiles cannot connect.
+4. Each person switches to their profile, opens **Settings → Watch Providers**,
    chooses **Trakt** and enters the code they are shown at trakt.tv/activate.
 
 This build has its own plugin ID, `bloem.watchprovider.trakt`. Bloem Server never runs
@@ -252,7 +255,7 @@ flowchart TD
 | S3 storage 0.4.3 | 2 | yes | yes | yes, plus the linux/amd64 manifest |
 | Bookwarehouse ebook requests 0.1.5 | 3 | yes | yes | yes, plus the linux/amd64 manifest |
 | Audiobook requests 0.1.3 | 2 | yes | yes | yes, plus the linux/amd64 manifest |
-| Trakt 0.3.0 | 3 | yes | yes, plus its source archive | yes, plus the linux/amd64 manifest |
+| Trakt 0.3.1 | 3 | yes | yes, plus its source archive | yes, plus the linux/amd64 manifest |
 
 The **build record** names the source revision a release was built from. Only the
 Trakt releases also carry plugin source.
@@ -314,7 +317,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | [S3 storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.3) | 0.4.3 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and source configuration required |
 | [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.5) | 0.1.5 | Plugin catalog; connection, organization policy and native ebook library binding required |
 | [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.3) | 0.1.3 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
-| [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.0) | 0.3.0 | Plugin catalog; a Trakt API app's client ID and secret, and one device-code sign-in per profile, required |
+| [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.1) | 0.3.1 | Plugin catalog; a Trakt API app's client ID (and secret, if Trakt issued one), and one device-code sign-in per profile, required |
 
 S3 and Audiobook requests support Linux amd64 and arm64; the other releases also
 include macOS arm64. Each release has `plugin-<os>-<arch>` executables and
@@ -327,9 +330,9 @@ the AGPL v3 text as `LICENSE` and a `build.json`. The other releases also carry
 linux/amd64 digest). Bookwarehouse 0.3.12 also carries
 `native-storage-approvals.example.json`. The Pastime 0.5.0 release has
 `checksums.txt`, its three executables, `LICENSE` (the AGPL v3 text) and `build.json`.
-The Trakt 0.3.0 release has `checksums.txt`, its three executables, `LICENSE` (the
+The Trakt 0.3.1 release has `checksums.txt`, its three executables, `LICENSE` (the
 upstream AGPL v3 text), `NOTICE`, `build.json`, `manifest.json` (the linux/amd64
-executable's own manifest) and `bloem-plugin-watchprovider-trakt-0.3.0-source.tar.gz`,
+executable's own manifest) and `bloem-plugin-watchprovider-trakt-0.3.1-source.tar.gz`,
 the source at the revision `build.json` names.
 
 Every executable prints its manifest with `plugin-<os>-<arch> manifest`. Audiobook
@@ -353,9 +356,9 @@ per-platform checksums.
 [`plugins.json`](plugins.json) (`schema_version` 1) lists all six releases. Each
 entry has `plugin_id`, `display_name`, `repository_url` (the plugin's
 public source repository), `source_version`, `sdk_version`, `installation_mode`, `status`,
-`summary`, `requirements`, `license_spdx` (`AGPL-3.0-only` for Pastime 0.5.0 and Trakt 0.3.0,
+`summary`, `requirements`, `license_spdx` (`AGPL-3.0-only` for Pastime 0.5.0 and Trakt 0.3.1,
 `LicenseRef-Bloem-Proprietary` for the other releases listed here), `source_visibility`
-(`public` for Pastime 0.5.0, `release_archive` for Trakt 0.3.0, whose release carries its
+(`public` for Pastime 0.5.0, `release_archive` for Trakt 0.3.1, whose release carries its
 source, `private` for the others: it describes the release's own source revision), `release_url`, `checksums_url` and `binaries`.
 
 | `plugin_id` | `source_version` | `sdk_version` | `installation_mode` | `status` |
@@ -365,7 +368,7 @@ source, `private` for the others: it describes the release's own source revision
 | `bloem.storage.s3` | 0.4.3 | 0.27.0 | `native` | `requires_native_approval` |
 | `bloem.requests.bookwarehouse` | 0.1.5 | 0.26.0 | `ordinary` | `requires_connection_and_policy` |
 | `bloem.requests.audiobooks` | 0.1.3 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |
-| `bloem.watchprovider.trakt` | 0.3.0 | 0.29.0 | `ordinary` | `requires_trakt_app` |
+| `bloem.watchprovider.trakt` | 0.3.1 | 0.29.0 | `ordinary` | `requires_trakt_app` |
 
 Its `requirements` strings are the published prerequisites, and they match current
 Bloem Server behaviour: a listed Bookwarehouse release is admitted automatically while
@@ -425,8 +428,9 @@ provider behaviour unchanged. Auth method device code; media types movie, episod
 series; external IDs `imdb`, `tmdb` and `tvdb`; batches of at most 100; imports watched
 plays, resume progress, favourites, watchlist, ratings and dropped shows; exports
 plays, unwatched titles, favourites, watchlist, ratings and dropped shows, and live
-playback (scrobbling). Required global config `app` holds `client_id` and the secret
-`client_secret` of the server's Trakt API app. Bloem Server retires
+playback (scrobbling). Required global config `app` holds `client_id` and, only when
+Trakt issued one, the secret `client_secret` of the server's Trakt API app (since 0.3.1,
+sign-in and refresh send the secret only when it is saved). Bloem Server retires
 `silo.watchprovider.trakt` (`watchsync.RetiredPlugin`), so connections use the
 per-installation provider key `plugin:<installation>:trakt`.
 
@@ -489,7 +493,7 @@ prove unchanged bytes.
 
 The catalog code (`catalog/`, `cmd/update-catalog/`) is Apache-2.0 ([LICENSE](LICENSE),
 provenance in [NOTICE](NOTICE)). Each plugin release carries its own licence: Pastime 0.5.0
-and Trakt 0.3.0 are under the GNU AGPL v3; the other releases listed here are under the Bloem Studios
+and Trakt 0.3.1 are under the GNU AGPL v3; the other releases listed here are under the Bloem Studios
 Proprietary Plugin License, and later releases of every plugin are under the AGPL v3,
 like their public source repositories.
 Third-party components retain their own licenses.
