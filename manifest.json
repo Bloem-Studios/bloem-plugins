@@ -802,8 +802,8 @@
     {
       "manifest": {
         "plugin_id": "bloem.watchprovider.trakt",
-        "version": "0.3.1",
-        "checksum": "b57ecd574820b46cf4bed233976591430b45187e5f8afde49fcc32e6acaf10e0",
+        "version": "0.3.2",
+        "checksum": "5438b0de035619cabd8069ef6119c72a2cc5a21edf6b4e1afe4573c9926edf18",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -901,19 +901,19 @@
         }
       },
       "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.1/checksums.txt",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.2/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.1/plugin-darwin-arm64",
-          "checksum": "c2f9a32a4ebde15ea9c88dfe4ffcda2f28f28f5133d687c9d30fe31d477fce45"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.2/plugin-darwin-arm64",
+          "checksum": "14b80f9afb1ddb6bc3d2df82ac6d7da3a78ea498e59757d7797c23dfe87d3427"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.1/plugin-linux-amd64",
-          "checksum": "b57ecd574820b46cf4bed233976591430b45187e5f8afde49fcc32e6acaf10e0"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.2/plugin-linux-amd64",
+          "checksum": "5438b0de035619cabd8069ef6119c72a2cc5a21edf6b4e1afe4573c9926edf18"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.1/plugin-linux-arm64",
-          "checksum": "1f12a6eee3f18040dd34672065305eb3e2bca1cb31195af0bb964bb2c9059861"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.2/plugin-linux-arm64",
+          "checksum": "61316820697f143af4caa42f2b4b9e7d26b171f6571ffb6fef50b3540bb6ade5"
         }
       }
     }

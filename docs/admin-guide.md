@@ -22,7 +22,7 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   **feed** for ordinary plugins. Keep them separate.
 
 Pastime 0.5.0, Bookwarehouse ebook requests 0.1.5, Audiobook requests 0.1.3 and
-Trakt 0.3.1 are in the feed. Bookwarehouse 0.3.12 and S3 storage 0.4.3 are only in the inventory:
+Trakt 0.3.2 are in the feed. Bookwarehouse 0.3.12 and S3 storage 0.4.3 are only in the inventory:
 they use Bloem Server's separate native storage path.
 
 ## Listing a new release
