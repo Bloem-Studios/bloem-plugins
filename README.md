@@ -1,7 +1,7 @@
 # How the Bloem plugin catalog works
 
 This page walks through what the catalog publishes, where a Bloem server gets each
-kind of plugin, how to install each of the six plugins, and what a release
+kind of plugin, how to install each of the seven plugins, and what a release
 contains. Two more pages go into detail:
 [how to install Bookwarehouse](docs/bookwarehouse-installation.md) and
 [how to use the plugin catalogs](docs/user-guide.md). Maintainers read
@@ -21,7 +21,7 @@ This repository is Bloem Studios' plugin catalog. It publishes three things:
   that was published.
 - **The feed**, [`manifest.json`](manifest.json). A server's plugin catalog reads it
   to offer the **ordinary plugins**, which install like any Silo plugin.
-- **The inventory**, [`plugins.json`](plugins.json). It lists all six releases with
+- **The inventory**, [`plugins.json`](plugins.json). It lists all seven releases with
   their download links, checksums and requirements. Bloem Server reads it to offer
   the two **native storage providers**: plugins that let a library read files from
   a book service or an S3 bucket instead of a folder on the server.
@@ -38,9 +38,11 @@ other releases listed on this page were built under the Bloem Studios Proprietar
 License and stay under it; their later releases are AGPL v3. This repository publishes the programs and their descriptions; GitHub's
 source archives of it contain only this metadata.
 
-The sixth plugin, [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.2), is Bloem Studios' build of Silo's archived Trakt
-plugin, under the GNU AGPL v3. Its repository is private, so every Trakt release here
-carries its source archive.
+Two more are Bloem Studios' builds of other projects' plugins, under the GNU AGPL v3:
+[Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.2), from
+Silo's archived Trakt plugin, and [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.0), from
+Silo-Community's Sonarr / Radarr requests plugin. Their repositories are private, so every
+release of them here carries its source archive.
 
 ## Where Bloem gets its plugins
 
@@ -48,7 +50,7 @@ carries its source archive.
 flowchart LR
     silo["Silo maintained catalog<br/>metadata, autoscan, skip markers,<br/>sign-in, watch sync"]
     community["Approved community catalog<br/>Arr and Seerr requests and more,<br/>only when switched on"]
-    feed["This catalog's feed<br/>Pastime, ebook requests,<br/>audiobook requests, Trakt"]
+    feed["This catalog's feed<br/>Pastime, Sonarr & Radarr requests,<br/>ebook and audiobook requests, Trakt"]
     inventory["This catalog's inventory<br/>Bookwarehouse, S3 storage"]
     catalogtab["Plugins page, Catalog tab"]
     storagetab["Plugins page, Storage tab:<br/>Add source"]
@@ -66,16 +68,20 @@ flowchart LR
   skip markers, sign-in, request routing and watch sync. Every Bloem server lists
   Silo's **Silo maintained** catalog. Silo's **Approved community** catalog adds
   community plugins when an administrator switches on **Include approved community
-  plugins**; the Arr and Seerr request plugins are offered only from there.
+  plugins**; Silo-Community's Arr and Seerr request plugins are offered only from
+  there.
 - **Bloem's own plugins come from here.** This catalog lists only plugins Bloem
-  Studios writes, never a copy of one of Silo's. The one exception is Trakt: Silo
-  dropped Trakt support and archived its plugin, so Bloem carries its own build.
+  Studios writes, never a copy of one of Silo's, with two exceptions. Silo dropped
+  Trakt support and archived its plugin, so Bloem carries its own build. And Bloem
+  carries its own build of Silo-Community's Sonarr / Radarr requests plugin, under
+  its own plugin ID, with a fix for Radarr and Sonarr servers reached through a proxy
+  that merges several of them.
 - **Bloem's own copies of Silo's plugins are archived.** So is Bloem's own community
   catalog. Use Silo's catalogs for those plugins. A server that already has a copy
   installed keeps it; see
   [how to use the plugin catalogs](docs/user-guide.md).
 
-## The six plugins
+## The seven plugins
 
 | Plugin | What it does | How it is installed | Runs on |
 | --- | --- | --- | --- |
@@ -84,6 +90,7 @@ flowchart LR
 | [S3 storage 0.4.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.3) | Lets a library read files from one S3 bucket, or from every bucket its keys can list. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64) |
 | [Bookwarehouse ebook requests 0.1.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.5) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Audiobook requests 0.1.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.3) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
+| [Sonarr & Radarr Requests 0.2.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.0) | Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Trakt 0.3.2](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.2) | Syncs each connected profile's watch history, resume points, favourites, watchlist, ratings and dropped shows with its Trakt account, both ways, and scrobbles live playback. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 
 ## Installing the plugins
@@ -100,8 +107,8 @@ The ordinary plugins appear once a server knows this catalog's feed:
    https://raw.githubusercontent.com/Bloem-Studios/bloem-plugins/main/manifest.json
    ```
 
-4. Choose **Add**. Pastime, Bookwarehouse ebook requests, Audiobook requests and
-   Trakt now appear in the catalog, ready to install.
+4. Choose **Add**. Pastime, Sonarr & Radarr Requests, Bookwarehouse ebook requests,
+   Audiobook requests and Trakt now appear in the catalog, ready to install.
 
 The two storage plugins skip this step: Bloem Server reads the inventory from a
 fixed address of its own.
@@ -182,6 +189,25 @@ Good to know:
   A Usenet download needs the path mapping between the download client and the
   server to finish without an administrator.
 
+### Sonarr & Radarr Requests
+
+1. Install **Sonarr & Radarr Requests** from the Catalog tab.
+2. Open **Settings → Requests** and add a server for each Radarr (movies) and Sonarr
+   (series) you use: its address, API key, root folder and quality profile, and
+   whether it is the default or the 4K server. **Test connection** checks it.
+
+This build has its own plugin ID, `bloem.requests.arr`, so it installs next to
+Silo-Community's `silo.requests.arr` instead of replacing it. A server saved with
+that plugin keeps its settings and its open requests when you move it: once both are
+installed, each server's settings let you choose the plugin. When none is left on
+`silo.requests.arr`, disable or uninstall it.
+
+What it does differently: with nothing in the download queue, it finds a request's
+movie by its TMDB ID and its series by its TVDB ID, not by the Radarr or Sonarr ID
+alone. Behind a proxy that merges several Radarr or Sonarr servers, those IDs repeat
+from server to server, and a request could be marked done on another server's title
+with nothing downloaded.
+
 ### Trakt
 
 1. Install **Trakt** from the Catalog tab.
@@ -255,10 +281,11 @@ flowchart TD
 | S3 storage 0.4.3 | 2 | yes | yes | yes, plus the linux/amd64 manifest |
 | Bookwarehouse ebook requests 0.1.5 | 3 | yes | yes | yes, plus the linux/amd64 manifest |
 | Audiobook requests 0.1.3 | 2 | yes | yes | yes, plus the linux/amd64 manifest |
+| Sonarr & Radarr Requests 0.2.0 | 3 | yes | yes, plus its source archive | yes, plus the linux/amd64 manifest |
 | Trakt 0.3.2 | 3 | yes | yes, plus its source archive | yes, plus the linux/amd64 manifest |
 
 The **build record** names the source revision a release was built from. Only the
-Trakt releases also carry plugin source.
+Trakt and Sonarr & Radarr Requests releases also carry plugin source.
 
 ## Example: a book club server
 
@@ -317,6 +344,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | [S3 storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.3) | 0.4.3 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and source configuration required |
 | [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.5) | 0.1.5 | Plugin catalog; connection, organization policy and native ebook library binding required |
 | [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.3) | 0.1.3 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
+| [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.0) | 0.2.0 | Plugin catalog; one Radarr or Sonarr server connection per server required |
 | [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.2) | 0.3.2 | Plugin catalog; a Trakt API app's client ID (and secret, if Trakt issued one), and one device-code sign-in per profile, required |
 
 S3 and Audiobook requests support Linux amd64 and arm64; the other releases also
@@ -335,7 +363,9 @@ linux/amd64 digest). The Pastime 0.5.0 release has
 The Trakt 0.3.2 release has `checksums.txt`, its three executables, `LICENSE` (the
 upstream AGPL v3 text), `NOTICE`, `build.json`, `manifest.json` (the linux/amd64
 executable's own manifest) and `bloem-plugin-watchprovider-trakt-0.3.2-source.tar.gz`,
-the source at the revision `build.json` names.
+the source at the revision `build.json` names. The Sonarr & Radarr Requests 0.2.0
+release has the same set: `checksums.txt`, three executables, `LICENSE`, `NOTICE`,
+`build.json`, `manifest.json` and `bloem-plugin-requests-arr-0.2.0-source.tar.gz`.
 
 Every executable prints its manifest with `plugin-<os>-<arch> manifest`. Audiobook
 requests 0.1.3 also reports its source commit with `plugin-<os>-<arch> version`
@@ -347,20 +377,21 @@ only in `build.json`.
 [`manifest.json`](manifest.json) is the ordinary-plugin feed: a `RepositoryIndex`,
 `{"plugins": [...]}`, whose entries each hold `manifest` (the plugin manifest in
 protobuf JSON), `repo_url`, `checksums_url` and `binaries`, a map from `"<os>/<arch>"`
-to `{url, checksum}`. It lists exactly `bloem.pastime`, `bloem.requests.audiobooks`,
-`bloem.requests.bookwarehouse` and `bloem.watchprovider.trakt`, sorted by plugin ID. Native Bookwarehouse
+to `{url, checksum}`. It lists exactly `bloem.pastime`, `bloem.requests.arr`,
+`bloem.requests.audiobooks`, `bloem.requests.bookwarehouse` and
+`bloem.watchprovider.trakt`, sorted by plugin ID. Native Bookwarehouse
 storage and S3 have no ordinary plugin capabilities (their manifests declare none)
 and must use the native StorageProvider installation path; neither is inserted into
-the ordinary manifest with fabricated capabilities. The Pastime and Trakt entries also carry
-the linux/amd64 digest in `manifest.checksum`; the others leave it empty and rely on
+the ordinary manifest with fabricated capabilities. The Pastime, Sonarr & Radarr Requests and Trakt entries
+also carry the linux/amd64 digest in `manifest.checksum`; the others leave it empty and rely on
 per-platform checksums.
 
-[`plugins.json`](plugins.json) (`schema_version` 1) lists all six releases. Each
+[`plugins.json`](plugins.json) (`schema_version` 1) lists all seven releases. Each
 entry has `plugin_id`, `display_name`, `repository_url` (the plugin's
 public source repository), `source_version`, `sdk_version`, `installation_mode`, `status`,
-`summary`, `requirements`, `license_spdx` (`AGPL-3.0-only` for Pastime 0.5.0, Trakt 0.3.2 and Bookwarehouse 0.5.0,
+`summary`, `requirements`, `license_spdx` (`AGPL-3.0-only` for Pastime 0.5.0, Sonarr & Radarr Requests 0.2.0, Trakt 0.3.2 and Bookwarehouse 0.5.0,
 `LicenseRef-Bloem-Proprietary` for the other releases listed here), `source_visibility`
-(`public` for Pastime 0.5.0, `release_archive` for Trakt 0.3.2 and Bookwarehouse 0.5.0, whose releases carry their
+(`public` for Pastime 0.5.0, `release_archive` for Sonarr & Radarr Requests 0.2.0, Trakt 0.3.2 and Bookwarehouse 0.5.0, whose releases carry their
 source, `private` for the others: it describes the release's own source revision), `release_url`, `checksums_url` and `binaries`.
 
 | `plugin_id` | `source_version` | `sdk_version` | `installation_mode` | `status` |
@@ -370,6 +401,7 @@ source, `private` for the others: it describes the release's own source revision
 | `bloem.storage.s3` | 0.4.3 | 0.27.0 | `native` | `requires_native_approval` |
 | `bloem.requests.bookwarehouse` | 0.1.5 | 0.26.0 | `ordinary` | `requires_connection_and_policy` |
 | `bloem.requests.audiobooks` | 0.1.3 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |
+| `bloem.requests.arr` | 0.2.0 | 0.29.0 | `ordinary` | `requires_connection` |
 | `bloem.watchprovider.trakt` | 0.3.2 | 0.29.0 | `ordinary` | `requires_trakt_app` |
 
 Its `requirements` strings are the published prerequisites, and they match current
@@ -436,6 +468,19 @@ sign-in and refresh send the secret only when it is saved). Bloem Server retires
 `silo.watchprovider.trakt` (`watchsync.RetiredPlugin`), so connections use the
 per-installation provider key `plugin:<installation>:trakt`.
 
+**Sonarr & Radarr Requests** (`bloem.requests.arr`, capability `request_router.v1`,
+ID `arr`, media types movie and series). Derived from Silo-Community's
+`silo.requests.arr` v0.1.13 with the same capability ID and connection config
+(`connection`: `service_kind`, root folder, quality profile, tags, default and 4K
+roles, search on add, monitor, minimum availability, series type, season folder,
+metadata language and anime overrides), season requests and download progress.
+One change: with an empty queue, the status check reads `GET /api/v3/movie?tmdbId=`
+or `GET /api/v3/series?tvdbId=` and trusts only a record of the requested title,
+preferring the request's own ID; no such record fails the target as removed. A
+request without that external ID still reads by the Radarr or Sonarr ID. A request
+server moves between the two plugins by its `installation_id`; Bloem Server records
+the plugin in `request_integrations.plugin_id`.
+
 **Bookwarehouse ebook requests** (`bloem.requests.bookwarehouse`, capability
 `request_router.v1`, ID `bookwarehouse`, media type `book`). Config `connection`:
 `allow_http` (default `false`), `allow_pdf` (default `false`) and
@@ -494,8 +539,8 @@ prove unchanged bytes.
 ### Development
 
 The catalog code (`catalog/`, `cmd/update-catalog/`) is Apache-2.0 ([LICENSE](LICENSE),
-provenance in [NOTICE](NOTICE)). Each plugin release carries its own licence: Pastime 0.5.0
-and Trakt 0.3.2 are under the GNU AGPL v3; the other releases listed here are under the Bloem Studios
+provenance in [NOTICE](NOTICE)). Each plugin release carries its own licence: Pastime 0.5.0,
+Sonarr & Radarr Requests 0.2.0 and Trakt 0.3.2 are under the GNU AGPL v3; the other releases listed here are under the Bloem Studios
 Proprietary Plugin License, and later releases of every plugin are under the AGPL v3,
 like their public source repositories.
 Third-party components retain their own licenses.
@@ -511,9 +556,9 @@ GOWORK=off go build ./...
 
 CI (`.github/workflows/ci.yml`) runs the same three commands. The tests pin the
 catalog's contents: `TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites`
-(the six `plugins.json` entries, their source repositories, versions, SDK versions,
+(the seven `plugins.json` entries, their source repositories, versions, SDK versions,
 modes and statuses), `TestCustomCatalogDoesNotDuplicateSiloOrAdvertiseUnreadyNativePlugins`
-(exactly the four ordinary plugins in `manifest.json`) and
+(exactly the five ordinary plugins in `manifest.json`) and
 `TestModuleUsesBloemIdentityAndTaggedSDK`. A new release changes the matching test
 with the data.
 

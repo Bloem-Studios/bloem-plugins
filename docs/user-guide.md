@@ -121,8 +121,9 @@ and key in its settings, sends a test request, and only then removes the old cop
   whether to adopt a release. Removing a fork does not migrate an existing installed
   plugin, its configuration, its database repository association or its binary.
   Verify those separately during an actual server rollout.
-- The feed `manifest.json` lists Pastime 0.5.0, Audiobook requests 0.1.3,
-  Bookwarehouse ebook requests 0.1.5 and Trakt 0.3.2. The inventory `plugins.json` includes all six
+- The feed `manifest.json` lists Pastime 0.5.0, Sonarr & Radarr Requests 0.2.0,
+  Audiobook requests 0.1.3, Bookwarehouse ebook requests 0.1.5 and Trakt 0.3.2. The
+  inventory `plugins.json` includes all seven
   custom plugins, their public binary download URLs, checksums and prerequisites.
   It is not an ordinary installer feed, but Bloem Server reads it directly for the
   two native storage providers (`internal/plugins/bloem_storage_catalog.go`).

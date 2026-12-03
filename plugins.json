@@ -164,6 +164,38 @@
       }
     },
     {
+      "plugin_id": "bloem.requests.arr",
+      "display_name": "Sonarr & Radarr Requests",
+      "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-arr",
+      "source_version": "0.2.0",
+      "sdk_version": "0.29.0",
+      "installation_mode": "ordinary",
+      "status": "requires_connection",
+      "summary": "Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads.",
+      "requirements": [
+        "A Radarr or Sonarr connection for each server, with its address, API key, root folder and quality profile, under Settings → Requests.",
+        "Derived from Silo-Community's Sonarr / Radarr requests plugin v0.1.13 under its own plugin ID; it installs next to silo.requests.arr. A saved connection moves to this plugin when you choose it in the connection's settings, and keeps its settings and requests."
+      ],
+      "license_spdx": "AGPL-3.0-only",
+      "source_visibility": "release_archive",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.0",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.0/checksums.txt",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.0/plugin-darwin-arm64",
+          "checksum": "d47cc946d0be2a56c9504e1764279175033653d56633ee01d0b2273575e0aa82"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.0/plugin-linux-amd64",
+          "checksum": "9ce1a15b871b5a46577aedfd140345ee7cf6f6e80da32e823d41be93e6deadb0"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.0/plugin-linux-arm64",
+          "checksum": "5ab81ef71d983953c3f6eacd2d1022e495b8f3aa98a99d4d4ef866be523ca4fe"
+        }
+      }
+    },
+    {
       "plugin_id": "bloem.watchprovider.trakt",
       "display_name": "Trakt",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt",

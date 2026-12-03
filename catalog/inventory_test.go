@@ -26,8 +26,8 @@ func TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites(t *testing.
 	if err := json.Unmarshal(data, &inventory); err != nil {
 		t.Fatal(err)
 	}
-	if inventory.SchemaVersion != 1 || len(inventory.Plugins) != 6 {
-		t.Fatal("expected six custom inventory entries with schema version 1")
+	if inventory.SchemaVersion != 1 || len(inventory.Plugins) != 7 {
+		t.Fatal("expected seven custom inventory entries with schema version 1")
 	}
 	expected := map[string]struct{ repo, version, sdk, mode, status string }{
 		"bloem.storage.bookwarehouse":  {"bloem-plugin-bookwarehouse", "0.5.0", "0.29.0", "native", "requires_native_approval"},
@@ -36,6 +36,7 @@ func TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites(t *testing.
 		"bloem.requests.audiobooks":    {"bloem-plugin-requests-audiobooks", "0.1.3", "0.26.0", "ordinary", "requires_connection_and_download_client"},
 		"bloem.pastime":                {"bloem-plugin-pastime", "0.5.0", "0.28.0", "ordinary", "requires_connection_and_policy"},
 		"bloem.watchprovider.trakt":    {"bloem-plugin-watchprovider-trakt", "0.3.2", "0.29.0", "ordinary", "requires_trakt_app"},
+		"bloem.requests.arr":           {"bloem-plugin-requests-arr", "0.2.0", "0.29.0", "ordinary", "requires_connection"},
 	}
 	for _, p := range inventory.Plugins {
 		want, ok := expected[p.ID]

@@ -115,6 +115,354 @@
     },
     {
       "manifest": {
+        "plugin_id": "bloem.requests.arr",
+        "version": "0.2.0",
+        "checksum": "9ce1a15b871b5a46577aedfd140345ee7cf6f6e80da32e823d41be93e6deadb0",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          },
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "request_router.v1",
+            "id": "arr",
+            "display_name": "Sonarr / Radarr",
+            "description": "Fulfills movie/series requests against multi-instance Sonarr/Radarr.",
+            "config_schema": [
+              {
+                "key": "connection",
+                "title": "Connection",
+                "json_schema": "{\"type\":\"object\",\"properties\":{\"service_kind\":{\"type\":\"string\"},\"root_folder\":{\"type\":\"string\"},\"quality_profile_id\":{\"type\":\"integer\"},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"is_default\":{\"type\":\"boolean\"},\"is_4k\":{\"type\":\"boolean\"},\"is_default_4k\":{\"type\":\"boolean\"},\"search_on_add\":{\"type\":\"boolean\"},\"monitor\":{\"type\":\"string\"},\"minimum_availability\":{\"type\":\"string\"},\"series_type\":{\"type\":\"string\"},\"season_folder\":{\"type\":\"boolean\"},\"metadata_language\":{\"type\":\"integer\"},\"anime_enabled\":{\"type\":\"boolean\"},\"anime_root_folder\":{\"type\":\"string\"},\"anime_quality_profile_id\":{\"type\":\"integer\"},\"anime_tags\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}",
+                "admin_form": {
+                  "fields": [
+                    {
+                      "key": "service_kind",
+                      "label": "Service",
+                      "description": "Detected from the server when it connects.",
+                      "control": 6,
+                      "required": true,
+                      "options": [
+                        {
+                          "value": "radarr",
+                          "label": "Radarr (movies)"
+                        },
+                        {
+                          "value": "sonarr",
+                          "label": "Sonarr (series)"
+                        }
+                      ]
+                    },
+                    {
+                      "key": "root_folder",
+                      "label": "Root folder",
+                      "control": 6,
+                      "dynamic_options": true
+                    },
+                    {
+                      "key": "quality_profile_id",
+                      "label": "Quality profile",
+                      "control": 6,
+                      "required": true,
+                      "dynamic_options": true
+                    },
+                    {
+                      "key": "tags",
+                      "label": "Tags",
+                      "control": 7,
+                      "dynamic_options": true
+                    },
+                    {
+                      "key": "is_default",
+                      "label": "Default (HD/1080p)",
+                      "control": 5,
+                      "exclusive_group_field": "service_kind"
+                    },
+                    {
+                      "key": "is_4k",
+                      "label": "4K instance",
+                      "control": 5
+                    },
+                    {
+                      "key": "is_default_4k",
+                      "label": "Default 4K (2160p)",
+                      "control": 5,
+                      "show_when": [
+                        {
+                          "field": "is_4k",
+                          "equals": [
+                            "true"
+                          ]
+                        }
+                      ],
+                      "exclusive_group_field": "service_kind"
+                    },
+                    {
+                      "key": "search_on_add",
+                      "label": "Search on add",
+                      "control": 5,
+                      "default_value": true
+                    },
+                    {
+                      "key": "monitor",
+                      "label": "Monitor",
+                      "description": "Episodes Sonarr monitors when a series is added. With Search on add on, Sonarr immediately searches every monitored episode that has aired, so All episodes searches a long-running show's entire back catalog. A request for particular seasons monitors and searches only those seasons instead.",
+                      "control": 6,
+                      "default_value": "all",
+                      "options": [
+                        {
+                          "value": "all",
+                          "label": "All episodes"
+                        },
+                        {
+                          "value": "future",
+                          "label": "Future episodes"
+                        },
+                        {
+                          "value": "recent",
+                          "label": "Recent episodes (last 90 days and future)"
+                        },
+                        {
+                          "value": "lastSeason",
+                          "label": "Last season"
+                        },
+                        {
+                          "value": "firstSeason",
+                          "label": "First season"
+                        },
+                        {
+                          "value": "pilot",
+                          "label": "Pilot episode"
+                        }
+                      ],
+                      "show_when": [
+                        {
+                          "field": "service_kind",
+                          "equals": [
+                            "sonarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "minimum_availability",
+                      "label": "Minimum availability",
+                      "control": 6,
+                      "default_value": "released",
+                      "options": [
+                        {
+                          "value": "announced",
+                          "label": "Announced"
+                        },
+                        {
+                          "value": "inCinemas",
+                          "label": "In cinemas"
+                        },
+                        {
+                          "value": "released",
+                          "label": "Released"
+                        }
+                      ],
+                      "show_when": [
+                        {
+                          "field": "service_kind",
+                          "equals": [
+                            "radarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "series_type",
+                      "label": "Series type",
+                      "control": 6,
+                      "default_value": "standard",
+                      "options": [
+                        {
+                          "value": "standard",
+                          "label": "Standard"
+                        },
+                        {
+                          "value": "daily",
+                          "label": "Daily"
+                        },
+                        {
+                          "value": "anime",
+                          "label": "Anime"
+                        }
+                      ],
+                      "show_when": [
+                        {
+                          "field": "service_kind",
+                          "equals": [
+                            "sonarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "season_folder",
+                      "label": "Season folder",
+                      "control": 5,
+                      "default_value": true,
+                      "show_when": [
+                        {
+                          "field": "service_kind",
+                          "equals": [
+                            "sonarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "metadata_language",
+                      "label": "Metadata language",
+                      "description": "The language Sonarr fetches a new series' titles and descriptions in. Sonarr v5 and later; Sonarr v4 uses English.",
+                      "control": 6,
+                      "dynamic_options": true,
+                      "show_when": [
+                        {
+                          "field": "service_kind",
+                          "equals": [
+                            "sonarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "anime_enabled",
+                      "label": "Enable anime overrides",
+                      "control": 5
+                    },
+                    {
+                      "key": "anime_root_folder",
+                      "label": "Anime root folder",
+                      "control": 6,
+                      "dynamic_options": true,
+                      "show_when": [
+                        {
+                          "field": "anime_enabled",
+                          "equals": [
+                            "true"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "anime_quality_profile_id",
+                      "label": "Anime quality profile",
+                      "control": 6,
+                      "dynamic_options": true,
+                      "show_when": [
+                        {
+                          "field": "anime_enabled",
+                          "equals": [
+                            "true"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "anime_tags",
+                      "label": "Anime tags",
+                      "control": 7,
+                      "dynamic_options": true,
+                      "show_when": [
+                        {
+                          "field": "anime_enabled",
+                          "equals": [
+                            "true"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "submit_label": "Save connection",
+                  "sections": [
+                    {
+                      "key": "library",
+                      "title": "Library",
+                      "collapsible": true,
+                      "collapsed_default": true,
+                      "field_keys": [
+                        "service_kind",
+                        "root_folder",
+                        "quality_profile_id",
+                        "tags",
+                        "is_default",
+                        "is_4k",
+                        "is_default_4k",
+                        "search_on_add",
+                        "monitor",
+                        "minimum_availability",
+                        "series_type",
+                        "season_folder",
+                        "metadata_language"
+                      ]
+                    },
+                    {
+                      "key": "anime",
+                      "title": "Anime overrides",
+                      "field_keys": [
+                        "anime_enabled",
+                        "anime_root_folder",
+                        "anime_quality_profile_id",
+                        "anime_tags"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "request_router": {
+              "supports_seasons": true,
+              "reports_download_progress": true
+            }
+          }
+        ],
+        "presentation": {
+          "display_name": "Sonarr & Radarr Requests",
+          "summary": "Route movie and series requests to one or more Sonarr and Radarr instances.",
+          "description_markdown": "Fulfills approved Silo requests directly through Sonarr and Radarr. Multiple connections can cover HD and 4K libraries, different root folders and quality profiles, tags, search behavior, and dedicated anime overrides.\n\nBased on the Silo Sonarr / Radarr Requests plugin (https://github.com/Silo-Community/silo-plugins-requests-arr) by its contributors.",
+          "setup_markdown": "Install the plugin, then add Sonarr and Radarr connections in Silo with each service URL and API key. Configure the root folder, quality profile, tags, default and 4K roles, and any anime overrides for each connection. The plugin is stateless; Silo supplies credentials for every request.",
+          "homepage_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-arr",
+          "source_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-arr",
+          "support_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-arr/issues",
+          "changelog_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-arr/releases",
+          "publisher_name": "Bloem Studios",
+          "publisher_url": "https://github.com/Bloem-Studios",
+          "license_spdx": "AGPL-3.0-only"
+        }
+      },
+      "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.0/checksums.txt",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.0/plugin-darwin-arm64",
+          "checksum": "d47cc946d0be2a56c9504e1764279175033653d56633ee01d0b2273575e0aa82"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.0/plugin-linux-amd64",
+          "checksum": "9ce1a15b871b5a46577aedfd140345ee7cf6f6e80da32e823d41be93e6deadb0"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.0/plugin-linux-arm64",
+          "checksum": "5ab81ef71d983953c3f6eacd2d1022e495b8f3aa98a99d4d4ef866be523ca4fe"
+        }
+      }
+    },
+    {
+      "manifest": {
         "plugin_id": "bloem.requests.audiobooks",
         "version": "0.1.3",
         "silo_api_version": "v1",
