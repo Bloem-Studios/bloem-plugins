@@ -42,14 +42,14 @@
       "sdk_version": "0.29.0",
       "installation_mode": "native",
       "status": "requires_native_approval",
-      "summary": "Native storage for EPUB/PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service, which also takes ebook and audiobook requests.",
+      "summary": "Native storage for EPUB/PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service.",
       "requirements": [
         "Bloem native StorageProvider host support.",
         "Catalog releases are admitted automatically; a build uploaded by hand needs operator approval of its exact version and binary SHA-256.",
         "Backend Bookwarehouse connection configuration and acceptance checks. Each content kind (ebooks, audiobooks, manga, comics) is its own installation with its own source ID.",
         "Browsing below the ebook format folders requires the Bookwarehouse GET /api/v1/books/folders operation.",
         "Manga and comics fill manga libraries, which need a Bloem Server that builds manga libraries from storage sources.",
-        "Requests through the plugin need a Bloem Server that admits a native manifest declaring request_router.v1; audiobook requests need a Curator key and Bookwarehouse's torrent feature."
+        "Its request_router.v1 declarations are not used by Bloem Server, which sends book requests only to the Bookwarehouse ebook requests and Audiobook requests plugins."
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "release_archive",

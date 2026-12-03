@@ -127,7 +127,7 @@ and key in its settings, sends a test request, and only then removes the old cop
   It is not an ordinary installer feed, but Bloem Server reads it directly for the
   two native storage providers (`internal/plugins/bloem_storage_catalog.go`).
 - **Bookwarehouse:** native StorageProvider for EPUB/PDF ebooks, audiobooks, manga and
-  comics, which also takes ebook and audiobook requests. Bloem Server
+  comics. Bloem Server
   admits the listed [0.5.0 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.0)
   after verifying it; a manually supplied executable needs an exact-artifact approval
   ([how to install Bookwarehouse](bookwarehouse-installation.md)).
