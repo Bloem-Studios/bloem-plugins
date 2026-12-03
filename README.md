@@ -80,7 +80,7 @@ flowchart LR
 | Plugin | What it does | How it is installed | Runs on |
 | --- | --- | --- | --- |
 | [Pastime 0.5.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.0) | Sends what each connected profile watches to Pastime, a separate watch-tracking service, and brings Pastime's plays, resume points, favourites, watchlist and ratings back, with the removals made in Pastime. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
-| [Bookwarehouse 0.3.12](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.3.12) | Lets a library read EPUB and PDF ebooks, and audiobooks, from a Bookwarehouse book service. | Native storage provider, from the inventory | Linux (amd64, arm64), macOS (arm64) |
+| [Bookwarehouse 0.5.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.0) | Lets a library read EPUB and PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service, and takes ebook and audiobook requests. | Native storage provider, from the inventory | Linux (amd64, arm64), macOS (arm64) |
 | [S3 storage 0.4.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.3) | Lets a library read files from one S3 bucket, or from every bucket its keys can list. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64) |
 | [Bookwarehouse ebook requests 0.1.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.5) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Audiobook requests 0.1.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.3) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
@@ -251,7 +251,7 @@ flowchart TD
 | Release | Programs | Checksums | Licence terms and notices | Build record |
 | --- | --- | --- | --- | --- |
 | Pastime 0.5.0 | 3 | yes | no | no |
-| Bookwarehouse 0.3.12 | 3 | yes | yes | yes, plus the linux/amd64 manifest and an example approvals file |
+| Bookwarehouse 0.5.0 | 3 | yes | yes, plus its source archive | yes, plus the linux/amd64 manifest and an example approvals file |
 | S3 storage 0.4.3 | 2 | yes | yes | yes, plus the linux/amd64 manifest |
 | Bookwarehouse ebook requests 0.1.5 | 3 | yes | yes | yes, plus the linux/amd64 manifest |
 | Audiobook requests 0.1.3 | 2 | yes | yes | yes, plus the linux/amd64 manifest |
@@ -297,7 +297,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | Inventory | `plugins.json`, `schema_version` 1 |
 | Ordinary plugin | `installation_mode: "ordinary"` in `plugins.json` |
 | Native storage provider | `installation_mode: "native"`, serving `bloem.plugin.v1.StorageProvider`; plugin IDs `bloem.storage.bookwarehouse` and `bloem.storage.s3` |
-| Release | a GitHub release in this repository, tagged `<name>-v<version>`, such as `bookwarehouse-v0.3.12` |
+| Release | a GitHub release in this repository, tagged `<name>-v<version>`, such as `bookwarehouse-v0.5.0` |
 | Checksum | SHA-256, in each release's `checksums.txt` and in `binaries["<os>/<arch>"].checksum` |
 | Silo maintained, Approved community | Bloem Server's `DefaultRepositoryURL` and `ApprovedCommunityRepositoryURL` (`internal/plugins/catalog_channels.go`); the switch is the setting `plugins.include_approved_community_plugins` |
 | Watch sync | the `watch_sync_provider.v1` capability |
@@ -313,7 +313,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | Plugin | Version | Install path |
 | --- | --- | --- |
 | [Pastime](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.0) | 0.5.0 | Plugin catalog; Pastime at schema 63 (69 for the watchlist order), Pastime address and one Connect Silo key per profile required |
-| [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.3.12) | 0.3.12 | Native storage installer; Bloem Server admits the listed release after verifying its URL, checksum and release manifest |
+| [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.0) | 0.5.0 | Native storage installer; Bloem Server admits the listed release after verifying its URL, checksum and release manifest |
 | [S3 storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.3) | 0.4.3 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and source configuration required |
 | [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.5) | 0.1.5 | Plugin catalog; connection, organization policy and native ebook library binding required |
 | [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.3) | 0.1.3 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
@@ -322,13 +322,15 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 S3 and Audiobook requests support Linux amd64 and arm64; the other releases also
 include macOS arm64. Each release has `plugin-<os>-<arch>` executables and
 `checksums.txt` (`<sha256>  plugin-<os>-<arch>` per line). Pastime 0.5.0 also carries
-the AGPL v3 text as `LICENSE` and a `build.json`. The other releases also carry
+the AGPL v3 text as `LICENSE` and a `build.json`. Bookwarehouse 0.5.0 also carries
+`LICENSE` (the AGPL v3 text), `bloem-plugin-bookwarehouse-0.5.0-source.tar.gz` (the
+revision `build.json` names), `third-party-notices.tar.gz`, `build.json`,
+`manifest.json` and `native-storage-approvals.example.json`. The other releases also carry
 `BINARY_LICENSE.txt` (the Bloem Studios Proprietary Plugin License, under which they were made),
 `third-party-notices.tar.gz`, `<tag>-distribution.tar.gz`, `build.json`
 (`repository`, `revision`, `version` and the linux/amd64 `binary_sha256`) and
 `manifest.json`, the linux/amd64 executable's own manifest (its `checksum` is the
-linux/amd64 digest). Bookwarehouse 0.3.12 also carries
-`native-storage-approvals.example.json`. The Pastime 0.5.0 release has
+linux/amd64 digest). The Pastime 0.5.0 release has
 `checksums.txt`, its three executables, `LICENSE` (the AGPL v3 text) and `build.json`.
 The Trakt 0.3.2 release has `checksums.txt`, its three executables, `LICENSE` (the
 upstream AGPL v3 text), `NOTICE`, `build.json`, `manifest.json` (the linux/amd64
@@ -356,15 +358,15 @@ per-platform checksums.
 [`plugins.json`](plugins.json) (`schema_version` 1) lists all six releases. Each
 entry has `plugin_id`, `display_name`, `repository_url` (the plugin's
 public source repository), `source_version`, `sdk_version`, `installation_mode`, `status`,
-`summary`, `requirements`, `license_spdx` (`AGPL-3.0-only` for Pastime 0.5.0 and Trakt 0.3.2,
+`summary`, `requirements`, `license_spdx` (`AGPL-3.0-only` for Pastime 0.5.0, Trakt 0.3.2 and Bookwarehouse 0.5.0,
 `LicenseRef-Bloem-Proprietary` for the other releases listed here), `source_visibility`
-(`public` for Pastime 0.5.0, `release_archive` for Trakt 0.3.2, whose release carries its
+(`public` for Pastime 0.5.0, `release_archive` for Trakt 0.3.2 and Bookwarehouse 0.5.0, whose releases carry their
 source, `private` for the others: it describes the release's own source revision), `release_url`, `checksums_url` and `binaries`.
 
 | `plugin_id` | `source_version` | `sdk_version` | `installation_mode` | `status` |
 | --- | --- | --- | --- | --- |
 | `bloem.pastime` | 0.5.0 | 0.28.0 | `ordinary` | `requires_connection_and_policy` |
-| `bloem.storage.bookwarehouse` | 0.3.12 | 0.27.0 | `native` | `requires_native_approval` |
+| `bloem.storage.bookwarehouse` | 0.5.0 | 0.29.0 | `native` | `requires_native_approval` |
 | `bloem.storage.s3` | 0.4.3 | 0.27.0 | `native` | `requires_native_approval` |
 | `bloem.requests.bookwarehouse` | 0.1.5 | 0.26.0 | `ordinary` | `requires_connection_and_policy` |
 | `bloem.requests.audiobooks` | 0.1.3 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |

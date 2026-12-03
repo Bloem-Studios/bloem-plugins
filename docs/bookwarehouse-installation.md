@@ -1,7 +1,7 @@
-# How to install Bookwarehouse 0.3.12
+# How to install Bookwarehouse 0.5.0
 
 **Bookwarehouse** is a book service. Its storage plugin lets a Bloem library read
-EPUB and PDF ebooks, or audiobooks, straight from Bookwarehouse instead of from a
+EPUB and PDF ebooks, audiobooks, manga or comics straight from Bookwarehouse instead of from a
 folder on the server. This page walks through the usual way to install it, the
 manual way for an operator who supplies the program by hand, and the cover cache
 that keeps book covers quick.
@@ -50,8 +50,8 @@ Use this when the server should run a Bookwarehouse program that an operator
 downloaded and reviewed, instead of the one the catalog offers.
 
 1. Download the program for your server from the
-   [0.3.12 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.3.12),
-   with `checksums.txt`, the licence and the third-party notices.
+   [0.5.0 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.0),
+   with `checksums.txt`, the licence, the third-party notices and the source archive.
 2. Check its SHA-256 fingerprint against `checksums.txt` before you make it
    runnable.
 3. Write an **approvals file**: a small file the server reads at start-up that
