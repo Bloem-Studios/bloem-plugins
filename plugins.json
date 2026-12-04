@@ -199,7 +199,7 @@
       "plugin_id": "bloem.watchprovider.trakt",
       "display_name": "Trakt",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt",
-      "source_version": "0.3.2",
+      "source_version": "0.3.3",
       "sdk_version": "0.29.0",
       "installation_mode": "ordinary",
       "status": "requires_trakt_app",
@@ -210,21 +210,21 @@
         "Derived from Silo's archived Trakt plugin v0.2.0 under its own plugin ID; Silo Trakt connections do not carry over."
       ],
       "license_spdx": "AGPL-3.0-only",
-      "source_visibility": "release_archive",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.2",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.2/checksums.txt",
+      "source_visibility": "public",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.3",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.3/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.2/plugin-darwin-arm64",
-          "checksum": "14b80f9afb1ddb6bc3d2df82ac6d7da3a78ea498e59757d7797c23dfe87d3427"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.3/plugin-darwin-arm64",
+          "checksum": "4d4c76a6f89d085cfe1a3bb82b6639d6af967563fdfb066b6b9f6108f3bb7ae6"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.2/plugin-linux-amd64",
-          "checksum": "5438b0de035619cabd8069ef6119c72a2cc5a21edf6b4e1afe4573c9926edf18"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.3/plugin-linux-amd64",
+          "checksum": "1e1530c49d7b6cd606adce5b3ea4ddd687321c629c6603cfa7f503c6084ff31a"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.2/plugin-linux-arm64",
-          "checksum": "61316820697f143af4caa42f2b4b9e7d26b171f6571ffb6fef50b3540bb6ade5"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.3/plugin-linux-arm64",
+          "checksum": "5195e2123400ee8ed347f440bebf9d13be36e76e9c0c02e16114ae643d866f40"
         }
       }
     }
