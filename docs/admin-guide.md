@@ -140,7 +140,7 @@ status and a nonempty requirements list.
 Bookwarehouse uses native StorageProvider admission: Bloem Server admits a listed
 release automatically after verifying it, and an approval that pins the exact
 artifact version and SHA-256 is needed only for a manually supplied executable. S3
-needs that pin for catalog releases too. Pastime 0.5.1 is an ordinary
+and Infinidysk need that pin for catalog releases too. Pastime 0.5.1 is an ordinary
 `watch_sync_provider.v1` plugin; it needs Pastime at database schema 63 or later,
 and no Bloem host extension. Publishing binaries is not production activation.
 
