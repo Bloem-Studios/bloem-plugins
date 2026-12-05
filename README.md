@@ -26,21 +26,21 @@ This repository is Bloem Studios' plugin catalog. It publishes three things:
   the two **native storage providers**: plugins that let a library read files from
   a book service or an S3 bucket instead of a folder on the server.
 
-All five plugins are open source under the GNU AGPL v3, each in its
-own public repository: [Pastime](https://github.com/Bloem-Studios/bloem-plugin-pastime)
-(and the [Pastime service](https://github.com/Bloem-Studios/pastime) it connects to),
+All seven plugin releases listed here are open source under the GNU AGPL v3,
+and every release carries its source archive and licence text. Bloem's five own
+plugins live in [Pastime](https://github.com/Bloem-Studios/bloem-plugin-pastime)
+(for the [Pastime service](https://github.com/Bloem-Studios/pastime)),
 [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugin-bookwarehouse),
 [S3 storage](https://github.com/Bloem-Studios/bloem-storage-s3),
 [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugin-requests-bookwarehouse) and
 [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugin-requests-audiobooks).
-They are offered without support. Pastime 0.5.0 is released under the AGPL v3. The
-other releases listed on this page were built under the Bloem Studios Proprietary Plugin
-License and stay under it; their later releases are AGPL v3. This repository publishes the programs and their descriptions; GitHub's
-source archives of it contain only this metadata.
+They are offered without support. This repository publishes the programs,
+their descriptions and their release source archives; GitHub's source archives
+of this repository contain only catalog metadata.
 
 Two more are Bloem Studios' builds of other projects' plugins, under the GNU AGPL v3:
-[Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.3), from
-Silo's archived Trakt plugin, and [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.0), from
+[Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.4), from
+Silo's archived Trakt plugin, and [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1), from
 Silo-Community's Sonarr / Radarr requests plugin. Every release of them here carries its
 source archive. Trakt's source is also public at
 [bloem-plugin-watchprovider-trakt](https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt),
@@ -87,13 +87,13 @@ flowchart LR
 
 | Plugin | What it does | How it is installed | Runs on |
 | --- | --- | --- | --- |
-| [Pastime 0.5.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.0) | Sends what each connected profile watches to Pastime, a separate watch-tracking service, and brings Pastime's plays, resume points, favourites, watchlist and ratings back, with the removals made in Pastime. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
-| [Bookwarehouse 0.5.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.0) | Lets a library read EPUB and PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service. | Native storage provider, from the inventory | Linux (amd64, arm64), macOS (arm64) |
-| [S3 storage 0.4.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.3) | Lets a library read files from one S3 bucket, or from every bucket its keys can list. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64) |
-| [Bookwarehouse ebook requests 0.1.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.5) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
-| [Audiobook requests 0.1.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.3) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
-| [Sonarr & Radarr Requests 0.2.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.0) | Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
-| [Trakt 0.3.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.3) | Syncs each connected profile's watch history, resume points, favourites, watchlist, ratings and dropped shows with its Trakt account, both ways, and scrobbles live playback. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
+| [Pastime 0.5.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.1) | Sends what each connected profile watches to Pastime, a separate watch-tracking service, and brings Pastime's plays, resume points, favourites, watchlist and ratings back, with the removals made in Pastime. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
+| [Bookwarehouse 0.5.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1) | Lets a library read EPUB and PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service. | Native storage provider, from the inventory | Linux (amd64, arm64), macOS (arm64) |
+| [S3 storage 0.4.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5) | Lets a library read files from one S3 bucket, or from every bucket its keys can list. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64) |
+| [Bookwarehouse ebook requests 0.1.6](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
+| [Audiobook requests 0.1.4](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.4) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
+| [Sonarr & Radarr Requests 0.2.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1) | Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
+| [Trakt 0.3.4](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.4) | Syncs each connected profile's watch history, resume points, favourites, watchlist, ratings and dropped shows with its Trakt account, both ways, and scrobbles live playback. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 
 ## Installing the plugins
 
@@ -276,18 +276,18 @@ flowchart TD
 
 ## What a release contains
 
-| Release | Programs | Checksums | Licence terms and notices | Build record |
+| Release | Programs | Checksums | Licence terms and source | Build record |
 | --- | --- | --- | --- | --- |
-| Pastime 0.5.0 | 3 | yes | no | no |
-| Bookwarehouse 0.5.0 | 3 | yes | yes, plus its source archive | yes, plus the linux/amd64 manifest and an example approvals file |
-| S3 storage 0.4.3 | 2 | yes | yes | yes, plus the linux/amd64 manifest |
-| Bookwarehouse ebook requests 0.1.5 | 3 | yes | yes | yes, plus the linux/amd64 manifest |
-| Audiobook requests 0.1.3 | 2 | yes | yes | yes, plus the linux/amd64 manifest |
-| Sonarr & Radarr Requests 0.2.0 | 3 | yes | yes, plus its source archive | yes, plus the linux/amd64 manifest |
-| Trakt 0.3.3 | 3 | yes | yes, plus its source archive | yes, plus the linux/amd64 manifest |
+| Pastime 0.5.1 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
+| Bookwarehouse 0.5.1 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
+| S3 storage 0.4.5 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
+| Bookwarehouse ebook requests 0.1.6 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
+| Audiobook requests 0.1.4 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
+| Sonarr & Radarr Requests 0.2.1 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
+| Trakt 0.3.4 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
 
-The **build record** names the source revision a release was built from. Only the
-Trakt and Sonarr & Radarr Requests releases also carry plugin source.
+The **build record** names the source revision a release was built from, and every
+release carries its source archive at that revision.
 
 ## Example: a book club server
 
@@ -326,7 +326,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | Inventory | `plugins.json`, `schema_version` 1 |
 | Ordinary plugin | `installation_mode: "ordinary"` in `plugins.json` |
 | Native storage provider | `installation_mode: "native"`, serving `bloem.plugin.v1.StorageProvider`; plugin IDs `bloem.storage.bookwarehouse` and `bloem.storage.s3` |
-| Release | a GitHub release in this repository, tagged `<name>-v<version>`, such as `bookwarehouse-v0.5.0` |
+| Release | a GitHub release in this repository, tagged `<name>-v<version>`, such as `bookwarehouse-v0.5.1` |
 | Checksum | SHA-256, in each release's `checksums.txt` and in `binaries["<os>/<arch>"].checksum` |
 | Silo maintained, Approved community | Bloem Server's `DefaultRepositoryURL` and `ApprovedCommunityRepositoryURL` (`internal/plugins/catalog_channels.go`); the switch is the setting `plugins.include_approved_community_plugins` |
 | Watch sync | the `watch_sync_provider.v1` capability |
@@ -341,36 +341,25 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 
 | Plugin | Version | Install path |
 | --- | --- | --- |
-| [Pastime](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.0) | 0.5.0 | Plugin catalog; Pastime at schema 63 (69 for the watchlist order), Pastime address and one Connect Silo key per profile required |
-| [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.0) | 0.5.0 | Native storage installer; Bloem Server admits the listed release after verifying its URL, checksum and release manifest |
-| [S3 storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.3) | 0.4.3 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and source configuration required |
-| [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.5) | 0.1.5 | Plugin catalog; connection, organization policy and native ebook library binding required |
-| [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.3) | 0.1.3 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
-| [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.0) | 0.2.0 | Plugin catalog; one Radarr or Sonarr server connection per server required |
-| [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.3) | 0.3.3 | Plugin catalog; a Trakt API app's client ID (and secret, if Trakt issued one), and one device-code sign-in per profile, required |
+| [Pastime](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.1) | 0.5.1 | Plugin catalog; Pastime at schema 63 (69 for the watchlist order), Pastime address and one Connect Silo key per profile required |
+| [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1) | 0.5.1 | Native storage installer; Bloem Server admits the listed release after verifying its URL, checksum and release manifest |
+| [S3 storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5) | 0.4.5 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and source configuration required |
+| [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | 0.1.6 | Plugin catalog; connection, organization policy and native ebook library binding required |
+| [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.4) | 0.1.4 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
+| [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1) | 0.2.1 | Plugin catalog; one Radarr or Sonarr server connection per server required |
+| [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.4) | 0.3.4 | Plugin catalog; a Trakt API app's client ID (and secret, if Trakt issued one), and one device-code sign-in per profile, required |
 
 S3 and Audiobook requests support Linux amd64 and arm64; the other releases also
-include macOS arm64. Each release has `plugin-<os>-<arch>` executables and
-`checksums.txt` (`<sha256>  plugin-<os>-<arch>` per line). Pastime 0.5.0 also carries
-the AGPL v3 text as `LICENSE` and a `build.json`. Bookwarehouse 0.5.0 also carries
-`LICENSE` (the AGPL v3 text), `bloem-plugin-bookwarehouse-0.5.0-source.tar.gz` (the
-revision `build.json` names), `third-party-notices.tar.gz`, `build.json`,
-`manifest.json` and `native-storage-approvals.example.json`. The other releases also carry
-`BINARY_LICENSE.txt` (the Bloem Studios Proprietary Plugin License, under which they were made),
-`third-party-notices.tar.gz`, `<tag>-distribution.tar.gz`, `build.json`
-(`repository`, `revision`, `version` and the linux/amd64 `binary_sha256`) and
-`manifest.json`, the linux/amd64 executable's own manifest (its `checksum` is the
-linux/amd64 digest). The Pastime 0.5.0 release has
-`checksums.txt`, its three executables, `LICENSE` (the AGPL v3 text) and `build.json`.
-The Trakt 0.3.3 release has `checksums.txt`, its three executables, `LICENSE` (the
-upstream AGPL v3 text), `NOTICE`, `build.json`, `manifest.json` (the linux/amd64
-executable's own manifest) and `bloem-plugin-watchprovider-trakt-0.3.3-source.tar.gz`,
-the source at the revision `build.json` names. The Sonarr & Radarr Requests 0.2.0
-release has the same set: `checksums.txt`, three executables, `LICENSE`, `NOTICE`,
-`build.json`, `manifest.json` and `bloem-plugin-requests-arr-0.2.0-source.tar.gz`.
+include macOS arm64. Each release has `plugin-<os>-<arch>` executables,
+`checksums.txt` (`<sha256>  plugin-<os>-<arch>` per line), `LICENSE` (the AGPL v3
+text), `build.json` (`repository`, `revision`, `version` and the linux/amd64
+`binary_sha256`), `manifest.json` (the linux/amd64 executable's own manifest, whose
+`checksum` is the linux/amd64 digest), and its source archive
+`<repo>-<version>-source.tar.gz` at the revision `build.json` names. The Trakt and
+Sonarr & Radarr Requests releases also carry `NOTICE`.
 
 Every executable prints its manifest with `plugin-<os>-<arch> manifest`. Audiobook
-requests 0.1.3 also reports its source commit with `plugin-<os>-<arch> version`
+requests 0.1.4 also reports its source commit with `plugin-<os>-<arch> version`
 and in its manifest's `metadata.source_revision`; the other releases record theirs
 only in `build.json`.
 
@@ -389,22 +378,20 @@ also carry the linux/amd64 digest in `manifest.checksum`; the others leave it em
 per-platform checksums.
 
 [`plugins.json`](plugins.json) (`schema_version` 1) lists all seven releases. Each
-entry has `plugin_id`, `display_name`, `repository_url` (the plugin's
-public source repository), `source_version`, `sdk_version`, `installation_mode`, `status`,
-`summary`, `requirements`, `license_spdx` (`AGPL-3.0-only` for Pastime 0.5.0, Sonarr & Radarr Requests 0.2.0, Trakt 0.3.3 and Bookwarehouse 0.5.0,
-`LicenseRef-Bloem-Proprietary` for the other releases listed here), `source_visibility`
-(`public` for Pastime 0.5.0 and Trakt 0.3.3, `release_archive` for Sonarr & Radarr Requests 0.2.0 and Bookwarehouse 0.5.0, whose releases carry their
-source, `private` for the others: it describes the release's own source revision), `release_url`, `checksums_url` and `binaries`.
+entry has `plugin_id`, `display_name`, `repository_url`, `source_version`, `sdk_version`,
+`installation_mode`, `status`, `summary`, `requirements`, `license_spdx` (`AGPL-3.0-only`
+for all seven releases listed here), `source_visibility` (`public` or `release_archive`
+for releases carrying their source archive), `release_url`, `checksums_url` and `binaries`.
 
 | `plugin_id` | `source_version` | `sdk_version` | `installation_mode` | `status` |
 | --- | --- | --- | --- | --- |
-| `bloem.pastime` | 0.5.0 | 0.28.0 | `ordinary` | `requires_connection_and_policy` |
-| `bloem.storage.bookwarehouse` | 0.5.0 | 0.29.0 | `native` | `requires_native_approval` |
-| `bloem.storage.s3` | 0.4.3 | 0.27.0 | `native` | `requires_native_approval` |
-| `bloem.requests.bookwarehouse` | 0.1.5 | 0.26.0 | `ordinary` | `requires_connection_and_policy` |
-| `bloem.requests.audiobooks` | 0.1.3 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |
-| `bloem.requests.arr` | 0.2.0 | 0.29.0 | `ordinary` | `requires_connection` |
-| `bloem.watchprovider.trakt` | 0.3.3 | 0.29.0 | `ordinary` | `requires_trakt_app` |
+| `bloem.pastime` | 0.5.1 | 0.28.0 | `ordinary` | `requires_connection_and_policy` |
+| `bloem.storage.bookwarehouse` | 0.5.1 | 0.29.0 | `native` | `requires_native_approval` |
+| `bloem.storage.s3` | 0.4.5 | 0.27.0 | `native` | `requires_native_approval` |
+| `bloem.requests.bookwarehouse` | 0.1.6 | 0.26.0 | `ordinary` | `requires_connection_and_policy` |
+| `bloem.requests.audiobooks` | 0.1.4 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |
+| `bloem.requests.arr` | 0.2.1 | 0.29.1 | `ordinary` | `requires_connection` |
+| `bloem.watchprovider.trakt` | 0.3.4 | 0.29.0 | `ordinary` | `requires_trakt_app` |
 
 Its `requirements` strings are the published prerequisites, and they match current
 Bloem Server behaviour: a listed Bookwarehouse release is admitted automatically while
@@ -541,10 +528,8 @@ prove unchanged bytes.
 ### Development
 
 The catalog code (`catalog/`, `cmd/update-catalog/`) is Apache-2.0 ([LICENSE](LICENSE),
-provenance in [NOTICE](NOTICE)). Each plugin release carries its own licence: Pastime 0.5.0,
-Sonarr & Radarr Requests 0.2.0 and Trakt 0.3.3 are under the GNU AGPL v3; the other releases listed here are under the Bloem Studios
-Proprietary Plugin License, and later releases of every plugin are under the AGPL v3,
-like their public source repositories.
+provenance in [NOTICE](NOTICE)). All seven plugin releases listed here are under the
+GNU AGPL v3, each carrying its `LICENSE` and source archive.
 Third-party components retain their own licenses.
 
 Go 1.26 or newer (`go.mod` declares `go 1.26.0` and the Bloem SDK `v0.26.0`).

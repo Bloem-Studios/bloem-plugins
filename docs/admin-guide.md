@@ -23,8 +23,8 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   version, installation mode, status and prerequisites. `manifest.json` is the
   **feed** for ordinary plugins. Keep them separate.
 
-Pastime 0.5.0, Sonarr & Radarr Requests 0.2.0, Bookwarehouse ebook requests 0.1.5,
-Audiobook requests 0.1.3 and Trakt 0.3.2 are in the feed. Bookwarehouse 0.5.0 and S3 storage 0.4.3 are only in the inventory:
+Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1, Bookwarehouse ebook requests 0.1.6,
+Audiobook requests 0.1.4 and Trakt 0.3.4 are in the feed. Bookwarehouse 0.5.1 and S3 storage 0.4.5 are only in the inventory:
 they use Bloem Server's separate native storage path.
 
 ## Listing a new release
@@ -46,7 +46,7 @@ flowchart LR
    `checksums.txt`, the licence terms, the third-party notices, the build record and
    the program's own manifest.
 2. Publish a GitHub release in this repository, tagged with the plugin's name and
-   version, such as `bookwarehouse-v0.5.0`.
+   version, such as `bookwarehouse-v0.5.1`.
 3. Point the plugin's `plugins.json` entry at the new release: version, release
    links and checksums. Check every checksum against the published files.
 4. For an ordinary plugin, update its `manifest.json` entry the same way.
@@ -90,12 +90,12 @@ tests, and commits only `manifest.json`.
 
 This example is made up.
 
-A maintainer builds Bookwarehouse 0.5.1. She publishes a release tagged
-`bookwarehouse-v0.5.1` with the three programs and the release files, points the
+A maintainer builds Bookwarehouse 0.5.2. She publishes a release tagged
+`bookwarehouse-v0.5.2` with the three programs and the release files, points the
 `bloem.storage.bookwarehouse` entry in `plugins.json` at it with the new
 checksums, changes the expected version in the inventory test, and runs the tests.
-The next time a server refreshes its storage catalog, **Add source** offers 0.5.1;
-existing Bookwarehouse sources stay on 0.5.0 until an administrator upgrades them.
+The next time a server refreshes its storage catalog, **Add source** offers 0.5.2;
+existing Bookwarehouse sources stay on 0.5.1 until an administrator upgrades them.
 
 ## Who can change what
 
@@ -140,7 +140,7 @@ status and a nonempty requirements list.
 Bookwarehouse uses native StorageProvider admission: Bloem Server admits a listed
 release automatically after verifying it, and an approval that pins the exact
 artifact version and SHA-256 is needed only for a manually supplied executable. S3
-needs that pin for catalog releases too. Pastime 0.5.0 is an ordinary
+needs that pin for catalog releases too. Pastime 0.5.1 is an ordinary
 `watch_sync_provider.v1` plugin; it needs Pastime at database schema 63 or later,
 and no Bloem host extension. Publishing binaries is not production activation.
 
@@ -184,7 +184,7 @@ string out. For an allowed repository it:
    sorted by plugin ID (`catalog.UpsertPackage`).
 
 Because the tag must be `v<version>`, the prefixed tags of the releases hosted here
-(`pastime-v0.5.0` and so on) are outside its path; they are maintained by hand.
+(`pastime-v0.5.1` and so on) are outside its path; they are maintained by hand.
 
 ### Update Catalog workflow
 
@@ -226,9 +226,9 @@ Verify those separately during an actual server rollout.
 ### Releases
 
 Official custom binary releases are hosted in this public catalog repository.
-Releases contain platform executables and verified SHA-256 checksums; all except
-Pastime also contain proprietary licence terms and third-party notices. Pastime 0.5.0
-carries the AGPL v3 text as `LICENSE`, plus `build.json`. The ordinary updater stays disabled. The catalog's own code is Apache-2.0; [NOTICE](../NOTICE)
+Releases contain platform executables, verified SHA-256 checksums, the AGPL v3
+`LICENSE`, `build.json`, `manifest.json` and the release's source archive. The
+ordinary updater stays disabled. The catalog's own code is Apache-2.0; [NOTICE](../NOTICE)
 records its import from Silo's plugin catalog.
 
 Related pages:

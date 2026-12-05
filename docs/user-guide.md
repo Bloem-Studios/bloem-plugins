@@ -121,19 +121,19 @@ and key in its settings, sends a test request, and only then removes the old cop
   whether to adopt a release. Removing a fork does not migrate an existing installed
   plugin, its configuration, its database repository association or its binary.
   Verify those separately during an actual server rollout.
-- The feed `manifest.json` lists Pastime 0.5.0, Sonarr & Radarr Requests 0.2.0,
-  Audiobook requests 0.1.3, Bookwarehouse ebook requests 0.1.5 and Trakt 0.3.2. The
+- The feed `manifest.json` lists Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1,
+  Audiobook requests 0.1.4, Bookwarehouse ebook requests 0.1.6 and Trakt 0.3.4. The
   inventory `plugins.json` includes all seven
   custom plugins, their public binary download URLs, checksums and prerequisites.
   It is not an ordinary installer feed, but Bloem Server reads it directly for the
   two native storage providers (`internal/plugins/bloem_storage_catalog.go`).
 - **Bookwarehouse:** native StorageProvider for EPUB/PDF ebooks, audiobooks, manga and
   comics. Bloem Server
-  admits the listed [0.5.0 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.0)
+  admits the listed [0.5.1 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1)
   after verifying it; a manually supplied executable needs an exact-artifact approval
   ([how to install Bookwarehouse](bookwarehouse-installation.md)).
 - **Pastime:** watch sync through Silo's `watch_sync_provider.v1`. Pastime at database
-  schema 63 or later must be deployed before plugin 0.5.0; the watchlist order needs schema 69.
+  schema 63 or later must be deployed before plugin 0.5.1; the watchlist order needs schema 69.
 - Catalog publication does not change live installed plugins or customer accounts.
   Keep secrets in protected backend configuration, never catalog metadata.
 
