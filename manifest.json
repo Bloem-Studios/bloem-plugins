@@ -86,7 +86,7 @@
           "display_name": "Pastime",
           "summary": "Sends playback, history, favourites, watchlist and ratings to Pastime, and brings in what you watched elsewhere.",
           "description_markdown": "Sends what each connected profile watches to Pastime: live playback, finished plays, favourites, watchlist and ratings. Pastime favourites, watchlist and ratings are added to Silo, and so are plays and resume points Pastime recorded from other sources; plays Silo sent are never read back. A removal Pastime names is passed on to Silo: a removed favourite, watchlist item or rating, or a movie or show deleted from the profile's Pastime library. Silo applies it only to items this connection synced and only as the connection's removal settings allow; an item missing from a page is never treated as removed.",
-          "setup_markdown": "1. Install the plugin and set **Pastime address** to the address people open Pastime at.\n2. Each person opens Pastime's **Connect Silo** page, creates a key for their Pastime profile, then in Silo switches to that profile, opens **Settings → Watch Providers**, chooses **Pastime** and pastes the key.\n\nA new key replaces the profile's previous one. Disconnecting in Silo stops sending; revoking the key in Pastime does too.",
+          "setup_markdown": "1. Install the plugin and set **Pastime address** to the address people open Pastime at.\n2. Each person opens Pastime's **Connect Silo** page, creates a key for their Pastime profile, then in Silo switches to that profile, opens **Settings \u2192 Watch Providers**, chooses **Pastime** and pastes the key.\n\nA new key replaces the profile's previous one. Disconnecting in Silo stops sending; revoking the key in Pastime does too.",
           "homepage_url": "https://github.com/Bloem-Studios/bloem-plugins",
           "source_url": "https://github.com/Bloem-Studios/bloem-plugin-pastime",
           "support_url": "https://github.com/Bloem-Studios/bloem-plugin-pastime",
@@ -464,7 +464,8 @@
     {
       "manifest": {
         "plugin_id": "bloem.requests.audiobooks",
-        "version": "0.1.4",
+        "version": "0.1.5",
+        "checksum": "f14dad03a280fef9be98f6506a777f2e2391adf417a436d1db75d15f65c39a02",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -492,21 +493,21 @@
                     {
                       "key": "audiobookbay_enabled",
                       "label": "Search AudiobookBay",
-                      "description": "Torrent releases; needs qBittorrent.",
+                      "description": "Finds torrents. Needs qBittorrent below.",
                       "control": 5,
                       "default_value": true
                     },
                     {
                       "key": "audiobookbay_base_url",
                       "label": "AudiobookBay URL",
-                      "description": "HTTPS origin of the AudiobookBay mirror.",
+                      "description": "The https address of the AudiobookBay site to use.",
                       "control": 1,
                       "default_value": "https://audiobookbay.lu"
                     },
                     {
                       "key": "audiobookbay_search_pages",
-                      "label": "AudiobookBay result pages",
-                      "description": "Result pages read per search (1-5).",
+                      "label": "AudiobookBay pages per search",
+                      "description": "How many pages of search results to read (1 to 5).",
                       "control": 4,
                       "default_value": 2,
                       "validation": {
@@ -518,8 +519,8 @@
                     },
                     {
                       "key": "audiobookbay_resolve_limit",
-                      "label": "AudiobookBay detail pages",
-                      "description": "Best hits opened per search to find the magnet (1-8).",
+                      "label": "AudiobookBay results to open",
+                      "description": "How many of the best results to open to find the download link (1 to 8).",
                       "control": 4,
                       "default_value": 5,
                       "validation": {
@@ -531,8 +532,8 @@
                     },
                     {
                       "key": "audiobookbay_trackers",
-                      "label": "Fallback trackers",
-                      "description": "Announce URLs added when a release lists none (udp, http or https).",
+                      "label": "Backup trackers",
+                      "description": "Tracker addresses to add when a torrent lists none (udp, http or https).",
                       "control": 7,
                       "default_value": [
                         "udp://tracker.openbittorrent.com:80",
@@ -545,49 +546,49 @@
                     {
                       "key": "abook_enabled",
                       "label": "Search abook.link",
-                      "description": "Usenet releases; needs NZBGet and abook.link credentials.",
+                      "description": "Finds Usenet downloads. Needs NZBGet below and an abook.link sign-in.",
                       "control": 5,
                       "default_value": false
                     },
                     {
                       "key": "abook_base_url",
                       "label": "abook.link URL",
-                      "description": "HTTPS forum URL including its path prefix.",
+                      "description": "The https address of the abook.link forum, including any path.",
                       "control": 1,
                       "default_value": "https://abook.link/book"
                     },
                     {
                       "key": "abook_auto_thank",
-                      "label": "Thank posts to reveal content",
-                      "description": "Posts one forum thank on the chosen topic when its content is hidden. This acts on the abook.link account.",
+                      "label": "Thank posts to see hidden links",
+                      "description": "Some posts hide their links until you thank them. When on, the plugin thanks the post once, as your abook.link account.",
                       "control": 5,
                       "default_value": true
                     },
                     {
                       "key": "nzbking_enabled",
                       "label": "Search NZBKing",
-                      "description": "Usenet index; needs NZBGet.",
+                      "description": "Finds Usenet downloads. Needs NZBGet below.",
                       "control": 5,
                       "default_value": true
                     },
                     {
                       "key": "nzbking_base_url",
                       "label": "NZBKing URL",
-                      "description": "HTTPS origin of NZBKing.",
+                      "description": "The https address of NZBKing.",
                       "control": 1,
                       "default_value": "https://nzbking.com"
                     },
                     {
                       "key": "nzbking_standalone",
                       "label": "Search NZBKing by title",
-                      "description": "Also search NZBKing directly, not only with abook.link search strings.",
+                      "description": "Also search NZBKing by the book title, not only with the search terms abook.link gives.",
                       "control": 5,
                       "default_value": true
                     },
                     {
                       "key": "qbittorrent_url",
                       "label": "qBittorrent URL",
-                      "description": "Web UI origin and optional path prefix. Empty disables qBittorrent.",
+                      "description": "The address of the qBittorrent web interface, including any path. Leave empty to not use qBittorrent.",
                       "control": 1,
                       "default_value": ""
                     },
@@ -605,15 +606,15 @@
                     },
                     {
                       "key": "qbittorrent_save_root",
-                      "label": "qBittorrent save root",
-                      "description": "Absolute folder on the qBittorrent host; one folder per request is created below it.",
+                      "label": "qBittorrent download folder",
+                      "description": "A full folder path on the qBittorrent machine. Each request gets its own folder inside it.",
                       "control": 1,
                       "default_value": ""
                     },
                     {
                       "key": "qbittorrent_stall_hours",
-                      "label": "Stall after hours",
-                      "description": "Hours without activity before a torrent is reported as stalled.",
+                      "label": "Stuck after (hours)",
+                      "description": "How long a torrent can go without progress before it is reported as stuck.",
                       "control": 4,
                       "default_value": 24,
                       "validation": {
@@ -626,7 +627,7 @@
                     {
                       "key": "nzbget_url",
                       "label": "NZBGet URL",
-                      "description": "Origin and optional path prefix. Empty disables NZBGet.",
+                      "description": "The address of NZBGet, including any path. Leave empty to not use NZBGet.",
                       "control": 1,
                       "default_value": ""
                     },
@@ -639,35 +640,35 @@
                     {
                       "key": "nzbget_category",
                       "label": "NZBGet category",
-                      "description": "Its DestDir is the NZBGet download root.",
+                      "description": "The NZBGet category to use. Its download folder (DestDir) is where files land.",
                       "control": 1,
                       "default_value": "bloem-audiobooks"
                     },
                     {
                       "key": "allow_http_download_clients",
                       "label": "Allow HTTP download clients",
-                      "description": "Permit plain HTTP to qBittorrent and NZBGet on a trusted network.",
+                      "description": "Talk to qBittorrent and NZBGet over unencrypted http. Only on a network you trust.",
                       "control": 5,
                       "default_value": false
                     },
                     {
                       "key": "allow_private_source_hosts",
-                      "label": "Allow private source hosts",
-                      "description": "Let source URLs resolve to private addresses (self-hosted mirrors, tests).",
+                      "label": "Allow sites on a private network",
+                      "description": "Let the search sites above point to private network addresses, for a self-hosted mirror.",
                       "control": 5,
                       "default_value": false
                     },
                     {
                       "key": "allow_loopback_targets",
-                      "label": "Allow loopback services",
-                      "description": "Let download clients and the AI endpoint resolve to loopback.",
+                      "label": "Allow services on this machine",
+                      "description": "Let the download clients and the AI service run on the same machine as Bloem (localhost).",
                       "control": 5,
                       "default_value": false
                     },
                     {
                       "key": "min_title_coverage",
                       "label": "Minimum title match",
-                      "description": "Share of title words a release must contain (0.3-1).",
+                      "description": "How much of the title a download must match, from 0.3 to 1 (all of it).",
                       "control": 4,
                       "default_value": 0.6,
                       "validation": {
@@ -680,7 +681,7 @@
                     {
                       "key": "min_author_coverage",
                       "label": "Minimum author match",
-                      "description": "Share of author words a release must contain (0-1).",
+                      "description": "How much of the author name a download must match, from 0 to 1 (all of it).",
                       "control": 4,
                       "default_value": 0.5,
                       "validation": {
@@ -691,8 +692,8 @@
                     },
                     {
                       "key": "max_candidates",
-                      "label": "Candidates considered",
-                      "description": "Best releases that enter selection (3-10).",
+                      "label": "Downloads compared",
+                      "description": "How many of the best matches to compare before picking one (3 to 10).",
                       "control": 4,
                       "default_value": 10,
                       "validation": {
@@ -716,7 +717,7 @@
                     {
                       "key": "verify_min_duration_minutes",
                       "label": "Minimum duration (minutes)",
-                      "description": "Applies when durations are known.",
+                      "description": "Only checked when the length is known.",
                       "control": 4,
                       "default_value": 30,
                       "validation": {
@@ -727,29 +728,29 @@
                     },
                     {
                       "key": "verify_local_client_prefix",
-                      "label": "Client download path prefix",
-                      "description": "Download client path that maps to the local prefix below. Set both or neither.",
+                      "label": "Download folder as the client sees it",
+                      "description": "The start of the download path on the download client. It matches the folder below. Set both or neither.",
                       "control": 1,
                       "default_value": ""
                     },
                     {
                       "key": "verify_local_prefix",
-                      "label": "Local download path prefix",
-                      "description": "Where this server reads completed downloads. Usenet downloads need this mapping to complete without an admin.",
+                      "label": "Same folder as Bloem sees it",
+                      "description": "Where Bloem finds finished downloads. Usenet downloads need this to finish without an administrator.",
                       "control": 1,
                       "default_value": ""
                     },
                     {
                       "key": "ai_enabled",
                       "label": "Use AI",
-                      "description": "Kill switch. When off, no AI request is made.",
+                      "description": "Off means the plugin never contacts an AI service.",
                       "control": 5,
                       "default_value": false
                     },
                     {
                       "key": "ai_base_url",
-                      "label": "AI endpoint",
-                      "description": "OpenAI-compatible base URL, for example https://generativelanguage.googleapis.com/v1beta/openai.",
+                      "label": "AI service address",
+                      "description": "Any OpenAI-compatible service, for example https://generativelanguage.googleapis.com/v1beta/openai.",
                       "control": 1,
                       "default_value": ""
                     },
@@ -762,8 +763,8 @@
                     },
                     {
                       "key": "ai_allow_http",
-                      "label": "Allow HTTP AI endpoint",
-                      "description": "For a local Ollama.",
+                      "label": "Allow an http AI service",
+                      "description": "For an AI service on your own network, like Ollama.",
                       "control": 5,
                       "default_value": false
                     },
@@ -786,7 +787,7 @@
                     {
                       "key": "ai_reasoning_effort",
                       "label": "AI reasoning effort",
-                      "description": "Sent only when set; low or none suits Gemini 2.5-class models.",
+                      "description": "Leave on the default unless the model needs it. Low or none suits Gemini 2.5 models.",
                       "control": 6,
                       "default_value": "",
                       "options": [
@@ -810,7 +811,7 @@
                     {
                       "key": "ai_parameter_profile",
                       "label": "AI parameter profile",
-                      "description": "Use reasoning for OpenAI reasoning models.",
+                      "description": "Choose reasoning for OpenAI reasoning models; standard for everything else.",
                       "control": 6,
                       "default_value": "standard",
                       "options": [
@@ -826,8 +827,8 @@
                     },
                     {
                       "key": "ai_min_confidence",
-                      "label": "AI confidence threshold",
-                      "description": "Below it, a release is held for admin review.",
+                      "label": "AI confidence needed",
+                      "description": "When the AI is less sure than this, the download waits for an administrator to approve it.",
                       "control": 4,
                       "default_value": 0.75,
                       "validation": {
@@ -863,7 +864,7 @@
                     },
                     {
                       "key": "ai_max_tokens",
-                      "label": "AI max tokens",
+                      "label": "AI answer length limit (tokens)",
                       "control": 4,
                       "default_value": 1024,
                       "validation": {
@@ -875,14 +876,14 @@
                     },
                     {
                       "key": "ai_query_expansion",
-                      "label": "AI alternative searches",
-                      "description": "Ask for other search terms when nothing usable is found.",
+                      "label": "AI suggests other searches",
+                      "description": "When nothing usable is found, ask the AI for other search terms.",
                       "control": 5,
                       "default_value": true
                     },
                     {
                       "key": "ai_max_queries",
-                      "label": "AI alternative searches limit",
+                      "label": "Most AI search suggestions",
                       "control": 4,
                       "default_value": 3,
                       "validation": {
@@ -894,8 +895,8 @@
                     },
                     {
                       "key": "ai_verify_downloads",
-                      "label": "AI download check",
-                      "description": "Compare the downloaded files with the request before reporting success.",
+                      "label": "AI checks the download",
+                      "description": "Compare the downloaded files with the request before marking it done.",
                       "control": 5,
                       "default_value": true
                     }
@@ -999,34 +1000,33 @@
           }
         ],
         "metadata": {
-          "source_revision": "88e9057e46e432b9223ad96969d5224d7ce26e0b"
+          "source_revision": "81978975f51fec6a7d23d534b9a4116ca4dee871"
         },
         "category": "Books/Audiobooks",
         "presentation": {
           "display_name": "Audiobook requests",
           "summary": "Finds approved audiobook requests and hands them to qBittorrent or NZBGet.",
-          "description_markdown": "Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests, picks a release by heuristic score (optionally checked by an OpenAI-compatible model), hands it to the operator's qBittorrent or NZBGet, and verifies the downloaded files before reporting success.",
-          "setup_markdown": "Create the audiobook request integration from Bloem's audiobook request setup, which stores the download client, abook.link and AI credentials encrypted. Bind an audiobook library and a dedicated download folder inside it that holds fewer than 10,000 files; the download client must be able to write there. Downloads can appear in that library before verification finishes. Usenet downloads need the local path mapping to complete without an admin. AI and abook.link are off by default. With abook.link enabled, the plugin may post one forum thank per request to reveal hidden content.",
+          "description_markdown": "Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests, picks the best match (an AI service can double-check it), hands it to your qBittorrent or NZBGet, and checks the downloaded files before marking the request done.",
+          "setup_markdown": "Create the audiobook request integration from Bloem's audiobook request setup, which stores the download client, abook.link and AI credentials encrypted. Bind an audiobook library and a dedicated download folder inside it that holds fewer than 10,000 files; the download client must be able to write there. Downloads can appear in that library before verification finishes. Usenet downloads need both download folder settings to finish without an administrator. AI and abook.link are off by default. With abook.link enabled, the plugin may thank one forum post per request to see hidden links.",
           "homepage_url": "https://github.com/Bloem-Studios/bloem-plugins",
           "source_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-audiobooks",
-          "support_url": "https://github.com/Bloem-Studios/bloem-plugins/issues",
+          "support_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-audiobooks",
           "changelog_url": "https://github.com/Bloem-Studios/bloem-plugins/releases",
           "publisher_name": "Bloem Studios",
           "publisher_url": "https://github.com/Bloem-Studios",
-          "license_spdx": "LicenseRef-Bloem-Proprietary"
-        },
-        "checksum": "606655ba6a73c62f65a96c3971c3d1cce5fa3b7fea7d1a859ecbe58988e3075b"
+          "license_spdx": "AGPL-3.0-only"
+        }
       },
       "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.4/checksums.txt",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/checksums.txt",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.4/plugin-linux-amd64",
-          "checksum": "606655ba6a73c62f65a96c3971c3d1cce5fa3b7fea7d1a859ecbe58988e3075b"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/plugin-linux-amd64",
+          "checksum": "f14dad03a280fef9be98f6506a777f2e2391adf417a436d1db75d15f65c39a02"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.4/plugin-linux-arm64",
-          "checksum": "59a067a88d76490e7514fdafcc8f6f0e96b491f9aa212ec19ac49932bf6eb1d8"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/plugin-linux-arm64",
+          "checksum": "75e7e803c4b6f72aa630b5199eadb0dd90818c274ec80eb826b34bb2989f63cd"
         }
       }
     },
@@ -1240,7 +1240,7 @@
           "display_name": "Trakt",
           "summary": "Syncs watch history, resume points, lists, ratings and dropped shows with Trakt.",
           "description_markdown": "Imports watched movies and episodes, resume progress, favorites, the watchlist, movie and show ratings, and dropped shows from Trakt. Exports completed plays, unwatched titles, favorites, watchlist changes, ratings and dropped shows, and sends live playback start, pause and stop events.\n\nA maintained port of the archived Silo Trakt plugin by the Silo-Server project and its contributors.",
-          "setup_markdown": "1. Create an API app on the [Trakt developer portal](https://developer.trakt.tv/apps). Trakt's form requires a redirect URI, but the plugin signs in with a device code and never uses it: enter an `https://` address you control, or `urn:ietf:wg:oauth:2.0:oob`.\n2. Enter its client ID below, and its client secret only if Trakt issued one. Every profile on the server signs in through this one app. A Development app lets only you and the people you invite sign in; request Production access on the app's page to open it to everyone.\n3. Each profile connects its own Trakt account under **Settings → Watch Providers** by entering the code it is shown at trakt.tv/activate.",
+          "setup_markdown": "1. Create an API app on the [Trakt developer portal](https://developer.trakt.tv/apps). Trakt's form requires a redirect URI, but the plugin signs in with a device code and never uses it: enter an `https://` address you control, or `urn:ietf:wg:oauth:2.0:oob`.\n2. Enter its client ID below, and its client secret only if Trakt issued one. Every profile on the server signs in through this one app. A Development app lets only you and the people you invite sign in; request Production access on the app's page to open it to everyone.\n3. Each profile connects its own Trakt account under **Settings \u2192 Watch Providers** by entering the code it is shown at trakt.tv/activate.",
           "homepage_url": "https://github.com/Bloem-Studios/bloem-plugins",
           "source_url": "https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt",
           "support_url": "https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt",

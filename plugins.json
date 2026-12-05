@@ -12,8 +12,8 @@
       "summary": "Syncs playback, history, favourites, watchlist and ratings with Pastime.",
       "requirements": [
         "Pastime at database schema 63 or later must be deployed before plugin 0.5.0; the watchlist order needs schema 69.",
-        "Set the plugin’s Pastime address to the HTTPS origin people use to open Pastime.",
-        "Each profile creates a key on Pastime’s Connect Silo page and pastes it under Silo’s Settings → Watch Providers → Pastime."
+        "Set the plugin\u2019s Pastime address to the HTTPS origin people use to open Pastime.",
+        "Each profile creates a key on Pastime\u2019s Connect Silo page and pastes it under Silo\u2019s Settings \u2192 Watch Providers \u2192 Pastime."
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "public",
@@ -171,7 +171,7 @@
       "plugin_id": "bloem.requests.audiobooks",
       "display_name": "Audiobook requests",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-audiobooks",
-      "source_version": "0.1.4",
+      "source_version": "0.1.5",
       "sdk_version": "0.26.0",
       "installation_mode": "ordinary",
       "status": "requires_connection_and_download_client",
@@ -184,16 +184,16 @@
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "release_archive",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.4",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.4/checksums.txt",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.5",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/checksums.txt",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.4/plugin-linux-amd64",
-          "checksum": "606655ba6a73c62f65a96c3971c3d1cce5fa3b7fea7d1a859ecbe58988e3075b"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/plugin-linux-amd64",
+          "checksum": "f14dad03a280fef9be98f6506a777f2e2391adf417a436d1db75d15f65c39a02"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.4/plugin-linux-arm64",
-          "checksum": "59a067a88d76490e7514fdafcc8f6f0e96b491f9aa212ec19ac49932bf6eb1d8"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/plugin-linux-arm64",
+          "checksum": "75e7e803c4b6f72aa630b5199eadb0dd90818c274ec80eb826b34bb2989f63cd"
         }
       }
     },
@@ -207,7 +207,7 @@
       "status": "requires_connection",
       "summary": "Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads.",
       "requirements": [
-        "A Radarr or Sonarr connection for each server, with its address, API key, root folder and quality profile, under Settings → Requests.",
+        "A Radarr or Sonarr connection for each server, with its address, API key, root folder and quality profile, under Settings \u2192 Requests.",
         "Derived from Silo-Community's Sonarr / Radarr requests plugin v0.1.13 under its own plugin ID; it installs next to silo.requests.arr. A saved connection moves to this plugin when you choose it in the connection's settings, and keeps its settings and requests."
       ],
       "license_spdx": "AGPL-3.0-only",
@@ -240,7 +240,7 @@
       "summary": "Syncs watch history, resume points, lists, ratings and dropped shows with each profile's Trakt account.",
       "requirements": [
         "An administrator enters a Trakt API app's client ID, and its client secret only if Trakt issued one, in the plugin settings. Creating the app needs no Trakt VIP, only a verified GitHub account connected in Trakt's developer portal. A Development app lets only its owner and invited people sign in; Production access opens it to everyone.",
-        "Each profile signs in to its own Trakt account under Settings → Watch Providers → Trakt with a device code at trakt.tv/activate.",
+        "Each profile signs in to its own Trakt account under Settings \u2192 Watch Providers \u2192 Trakt with a device code at trakt.tv/activate.",
         "Derived from Silo's archived Trakt plugin v0.2.0 under its own plugin ID; Silo Trakt connections do not carry over."
       ],
       "license_spdx": "AGPL-3.0-only",

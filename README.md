@@ -93,7 +93,7 @@ flowchart LR
 | [S3 storage 0.4.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5) | Lets a library read files from one S3 bucket, or from every bucket its keys can list. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64) |
 | [Infinidysk storage 0.1.6](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.6) | Lets a movie or series library (or fallback root) browse and stream files directly from an Infinidysk server over HTTP Range reads, with optional local symlink-tree browsing. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64), macOS (arm64) |
 | [Bookwarehouse ebook requests 0.1.6](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
-| [Audiobook requests 0.1.4](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.4) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
+| [Audiobook requests 0.1.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.5) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
 | [Sonarr & Radarr Requests 0.2.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1) | Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Trakt 0.3.4](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.4) | Syncs each connected profile's watch history, resume points, favourites, watchlist, ratings and dropped shows with its Trakt account, both ways, and scrobbles live playback. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 
@@ -287,7 +287,7 @@ flowchart TD
 | S3 storage 0.4.5 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Infinidysk storage 0.1.6 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Bookwarehouse ebook requests 0.1.6 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
-| Audiobook requests 0.1.4 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
+| Audiobook requests 0.1.5 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Sonarr & Radarr Requests 0.2.1 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
 | Trakt 0.3.4 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
 
@@ -351,7 +351,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | [S3 storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5) | 0.4.5 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and source configuration required |
 | [Infinidysk storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.6) | 0.1.6 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and Infinidysk connection configuration required |
 | [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | 0.1.6 | Plugin catalog; connection, organization policy and native ebook library binding required |
-| [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.4) | 0.1.4 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
+| [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.5) | 0.1.5 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
 | [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1) | 0.2.1 | Plugin catalog; one Radarr or Sonarr server connection per server required |
 | [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.4) | 0.3.4 | Plugin catalog; a Trakt API app's client ID (and secret, if Trakt issued one), and one device-code sign-in per profile, required |
 
@@ -365,7 +365,7 @@ text), `build.json` (`repository`, `revision`, `version` and the linux/amd64
 Sonarr & Radarr Requests releases also carry `NOTICE`.
 
 Every executable prints its manifest with `plugin-<os>-<arch> manifest`. Audiobook
-requests 0.1.4 also reports its source commit with `plugin-<os>-<arch> version`
+requests 0.1.5 also reports its source commit with `plugin-<os>-<arch> version`
 and in its manifest's `metadata.source_revision`; the other releases record theirs
 only in `build.json`.
 
@@ -396,7 +396,7 @@ for releases carrying their source archive), `release_url`, `checksums_url` and 
 | `bloem.storage.s3` | 0.4.5 | 0.27.0 | `native` | `requires_native_approval` |
 | `bloem.storage.infinidysk` | 0.1.6 | 0.29.3 | `native` | `requires_native_approval` |
 | `bloem.requests.bookwarehouse` | 0.1.6 | 0.26.0 | `ordinary` | `requires_connection_and_policy` |
-| `bloem.requests.audiobooks` | 0.1.4 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |
+| `bloem.requests.audiobooks` | 0.1.5 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |
 | `bloem.requests.arr` | 0.2.1 | 0.29.1 | `ordinary` | `requires_connection` |
 | `bloem.watchprovider.trakt` | 0.3.4 | 0.29.0 | `ordinary` | `requires_trakt_app` |
 
