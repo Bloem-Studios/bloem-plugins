@@ -104,8 +104,8 @@
       "plugin_id": "bloem.storage.infinidysk",
       "display_name": "Infinidysk storage",
       "repository_url": "https://github.com/Bloem-Studios/bloem-storage-infinidysk",
-      "source_version": "0.1.4",
-      "sdk_version": "0.29.1",
+      "source_version": "0.1.5",
+      "sdk_version": "0.29.2",
       "installation_mode": "native",
       "status": "requires_native_approval",
       "summary": "Native storage provider for Infinidysk over its HTTP JSON API and direct /.ids/ Range reads, with optional local symlink-tree browsing.",
@@ -117,20 +117,20 @@
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "public",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.4",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.4/checksums.txt",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.5",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.5/checksums.txt",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.4/plugin-linux-amd64",
-          "checksum": "e71160a9fcbdcc4268c3ce839b8bee0ab590fd026ea992770564d4fbc05fff41"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.5/plugin-linux-amd64",
+          "checksum": "6dd8669b39ce3edad4d4d99b4782173ddaf16f803d79805852856bfb2c2e3998"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.4/plugin-linux-arm64",
-          "checksum": "248189e87f091c81713716c5dc41db9933b9351f7c58fa53b10e551c161487e1"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.5/plugin-linux-arm64",
+          "checksum": "da096c1d5031b40456912e141bb81064e7a642b51672a7897a387dea22da42e6"
         },
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.4/plugin-darwin-arm64",
-          "checksum": "5f66687ce3a3591b371570d8610dda328799fe439d543d35b951accbe6cbd142"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.5/plugin-darwin-arm64",
+          "checksum": "ffdc5c77e2288909e4ce9df0a2c1bb23c49ab73f8a99cbd39c274ce6fb738fc4"
         }
       }
     },
