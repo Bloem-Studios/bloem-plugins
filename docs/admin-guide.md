@@ -53,7 +53,7 @@ flowchart LR
 5. Update the inventory test to the new version and run the tests.
 
 **Publishing is not switching on.** A listed release changes nothing on a server
-until an administrator installs or upgrades it. For S3, a server offers the new
+until an administrator installs or upgrades it. For S3 and Infinidysk, a server offers the new
 release only after its operator pins the new checksum.
 
 ## The automatic updater
@@ -105,7 +105,7 @@ existing Bookwarehouse sources stay on 0.5.1 until an administrator upgrades the
 | The Update Catalog workflow | Only `manifest.json`, only for an allowed repository (none today). |
 | Repository administrators | The `BLOEM_CATALOG_PUSH_TOKEN` secret. |
 | Server administrators | Whether and when their server installs or upgrades a listed release. |
-| The operator who installs a server | S3 pins in that server's approvals file. |
+| The operator who installs a server | S3 and Infinidysk pins in that server's approvals file. |
 
 ## Words used in the code
 

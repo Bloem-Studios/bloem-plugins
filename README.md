@@ -236,7 +236,8 @@ each profile signs in again.
 1. Open **Integrations → Plugins** and the **Storage** tab, then choose **Add
    source**.
 2. Pick **Install Bookwarehouse** (ebooks), **Audiobooks** beside **Bookwarehouse
-   audiobooks**, or **S3** beside **S3-compatible storage**.
+   audiobooks**, **S3** beside **S3-compatible storage**, or **Set up Infinidysk**
+   beside **Infinidysk** (platform administrators only).
 3. Give the source its connection, then choose it when you create a library.
 
 Bloem Server trusts a storage release only after checking it against the inventory:
@@ -314,10 +315,10 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 
 | Who | What they change |
 | --- | --- |
-| Platform administrator | Adding this feed as a repository; installing, configuring and upgrading ordinary plugins; storage sources for the platform; upgrading S3 from the catalog; the ebook and audiobook request setup. |
-| Organization administrator | Storage sources for their own organization, at public internet addresses only. They cannot upgrade an S3 source from the catalog. Their organization's request queues. |
+| Platform administrator | Adding this feed as a repository; installing, configuring and upgrading ordinary plugins; storage sources for the platform; installing and upgrading Infinidysk and upgrading S3 from the catalog; the ebook and audiobook request setup. |
+| Organization administrator | Storage sources for their own organization, at public internet addresses only. They cannot install or upgrade Infinidysk or upgrade an S3 source from the catalog. Their organization's request queues. |
 | A profile | Its own Pastime key under **Settings → Watch Providers**; its own requests. |
-| The operator who installs the server | The approvals file that pins S3 releases, the cover cache, and restarts. |
+| The operator who installs the server | The approvals file that pins S3 and Infinidysk releases, the cover cache, and restarts. |
 | The storefront (Bloem HQ) | Nothing in this catalog. |
 | Bloem Studios maintainers | The releases, `plugins.json` and `manifest.json` in this repository. |
 
@@ -375,9 +376,9 @@ only in `build.json`.
 protobuf JSON), `repo_url`, `checksums_url` and `binaries`, a map from `"<os>/<arch>"`
 to `{url, checksum}`. It lists exactly `bloem.pastime`, `bloem.requests.arr`,
 `bloem.requests.audiobooks`, `bloem.requests.bookwarehouse` and
-`bloem.watchprovider.trakt`, sorted by plugin ID. Native Bookwarehouse
-storage and S3 have no ordinary plugin capabilities (their manifests declare none)
-and must use the native StorageProvider installation path; neither is inserted into
+`bloem.watchprovider.trakt`, sorted by plugin ID. Native Bookwarehouse, S3 and Infinidysk
+storage have no ordinary plugin capabilities (their manifests declare none)
+and must use the native StorageProvider installation path; none of them are inserted into
 the ordinary manifest with fabricated capabilities. The Pastime, Sonarr & Radarr Requests and Trakt entries
 also carry the linux/amd64 digest in `manifest.checksum`; the others leave it empty and rely on
 per-platform checksums.
@@ -401,7 +402,7 @@ for releases carrying their source archive), `release_url`, `checksums_url` and 
 
 Its `requirements` strings are the published prerequisites, and they match current
 Bloem Server behaviour: a listed Bookwarehouse release is admitted automatically while
-S3 needs its digest pinned, and an audiobook download folder may hold at most 10,000
+S3 and Infinidysk need their digests pinned, and an audiobook download folder may hold at most 10,000
 catalogued, non-missing files.
 
 ### How Bloem Server reads the inventory
@@ -421,7 +422,7 @@ one is skipped. The URL must be exactly
 `https://github.com/Bloem-Studios/bloem-plugins/releases/download/<tag>/plugin-<os>-<arch>`
 (https, no credentials, query or fragment) and the checksum 64 lowercase hex digits,
 or the refresh fails. It then reads the release's `manifest.json` (at most 1 MiB),
-which must name the same plugin ID and version. An S3 row is considered only when
+which must name the same plugin ID and version. An S3 or Infinidysk row is considered only when
 its checksum and version match an artifact pinned in the host's static approvals
 (`BLOEM_NATIVE_STORAGE_APPROVALS`); its served manifest must also carry that
 checksum, and the pinned manifest is used, never the served one. A Bookwarehouse
