@@ -101,6 +101,40 @@
       }
     },
     {
+      "plugin_id": "bloem.storage.infinidysk",
+      "display_name": "Infinidysk storage",
+      "repository_url": "https://github.com/Bloem-Studios/bloem-storage-infinidysk",
+      "source_version": "0.1.0",
+      "sdk_version": "0.29.1",
+      "installation_mode": "native",
+      "status": "requires_native_approval",
+      "summary": "Native storage provider for Infinidysk over its HTTP JSON API and direct /.ids/ Range reads, with optional local symlink-tree browsing.",
+      "requirements": [
+        "Bloem native StorageProvider host support.",
+        "Operator approval of the exact packaged plugin version and binary SHA-256.",
+        "An Infinidysk server URL, API key and WebDAV credentials; direct HTTP Range reads bypass WebDAV FUSE mounts.",
+        "Optional symlink-tree mode requires a platform administrator to configure library_root on the host."
+      ],
+      "license_spdx": "AGPL-3.0-only",
+      "source_visibility": "release_archive",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.0",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.0/checksums.txt",
+      "binaries": {
+        "linux/amd64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.0/plugin-linux-amd64",
+          "checksum": "174a431a9c3fdf0a6a3e5f47d537dff85d34fd839b013607b66b2979b96bf2c6"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.0/plugin-linux-arm64",
+          "checksum": "3c7c74eff1a7b81c0f9c43770ab48ee7a18833619360808762be7494c66b5751"
+        },
+        "darwin/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/infinidysk-v0.1.0/plugin-darwin-arm64",
+          "checksum": "951ddde35aa4eb400b0ed25b9027400dfa80caa2d743edfd4c499c1add222b9f"
+        }
+      }
+    },
+    {
       "plugin_id": "bloem.requests.bookwarehouse",
       "display_name": "Bookwarehouse ebook requests",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-bookwarehouse",

@@ -13,7 +13,7 @@ flowchart TD
     start["Which plugin do you want?"]
     silo{"One of Silo's plugins?<br/>TMDB, TVDB, autoscan,<br/>skip markers, watch sync"}
     arr{"Arr or Seerr requests,<br/>or a community plugin?"}
-    storage{"Bookwarehouse or<br/>S3 storage?"}
+    storage{"Bookwarehouse, S3<br/>or Infinidysk?"}
     sm["Silo maintained:<br/>already listed"]
     ac["Approved community:<br/>switch on Include approved<br/>community plugins"]
     st["Storage tab, Add source:<br/>read from Bloem's inventory"]
@@ -38,7 +38,7 @@ flowchart TD
 - **Bloem's catalog.** This repository, for Bloem Studios' own plugins. Its
   **feed** lists Pastime, Bookwarehouse ebook requests and Audiobook requests once
   an administrator adds it as a repository. Its **inventory** lists every release,
-  and Bloem Server reads it by itself to offer Bookwarehouse and S3 storage under
+  and Bloem Server reads it by itself to offer Bookwarehouse, S3 and Infinidysk storage under
   **Add source**.
 
 ## Add Bloem's catalog
@@ -123,10 +123,10 @@ and key in its settings, sends a test request, and only then removes the old cop
   Verify those separately during an actual server rollout.
 - The feed `manifest.json` lists Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1,
   Audiobook requests 0.1.4, Bookwarehouse ebook requests 0.1.6 and Trakt 0.3.4. The
-  inventory `plugins.json` includes all seven
+  inventory `plugins.json` includes all eight
   custom plugins, their public binary download URLs, checksums and prerequisites.
   It is not an ordinary installer feed, but Bloem Server reads it directly for the
-  two native storage providers (`internal/plugins/bloem_storage_catalog.go`).
+  three native storage providers (`internal/plugins/bloem_storage_catalog.go`).
 - **Bookwarehouse:** native StorageProvider for EPUB/PDF ebooks, audiobooks, manga and
   comics. Bloem Server
   admits the listed [0.5.1 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1)

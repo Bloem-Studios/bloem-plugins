@@ -1,7 +1,7 @@
 # How the Bloem plugin catalog works
 
 This page walks through what the catalog publishes, where a Bloem server gets each
-kind of plugin, how to install each of the seven plugins, and what a release
+kind of plugin, how to install each of the eight plugins, and what a release
 contains. Two more pages go into detail:
 [how to install Bookwarehouse](docs/bookwarehouse-installation.md) and
 [how to use the plugin catalogs](docs/user-guide.md). Maintainers read
@@ -21,17 +21,18 @@ This repository is Bloem Studios' plugin catalog. It publishes three things:
   that was published.
 - **The feed**, [`manifest.json`](manifest.json). A server's plugin catalog reads it
   to offer the **ordinary plugins**, which install like any Silo plugin.
-- **The inventory**, [`plugins.json`](plugins.json). It lists all seven releases with
+- **The inventory**, [`plugins.json`](plugins.json). It lists all eight releases with
   their download links, checksums and requirements. Bloem Server reads it to offer
-  the two **native storage providers**: plugins that let a library read files from
-  a book service or an S3 bucket instead of a folder on the server.
+  the three **native storage providers**: plugins that let a library read files from
+  a book service, an S3 bucket or an Infinidysk server instead of a folder on the server.
 
-All seven plugin releases listed here are open source under the GNU AGPL v3,
-and every release carries its source archive and licence text. Bloem's five own
+All eight plugin releases listed here are open source under the GNU AGPL v3,
+and every release carries its source archive and licence text. Bloem's six own
 plugins live in [Pastime](https://github.com/Bloem-Studios/bloem-plugin-pastime)
 (for the [Pastime service](https://github.com/Bloem-Studios/pastime)),
 [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugin-bookwarehouse),
 [S3 storage](https://github.com/Bloem-Studios/bloem-storage-s3),
+[Infinidysk storage](https://github.com/Bloem-Studios/bloem-storage-infinidysk),
 [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugin-requests-bookwarehouse) and
 [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugin-requests-audiobooks).
 They are offered without support. This repository publishes the programs,
@@ -53,7 +54,7 @@ flowchart LR
     silo["Silo maintained catalog<br/>metadata, autoscan, skip markers,<br/>sign-in, watch sync"]
     community["Approved community catalog<br/>Arr and Seerr requests and more,<br/>only when switched on"]
     feed["This catalog's feed<br/>Pastime, Sonarr & Radarr requests,<br/>ebook and audiobook requests, Trakt"]
-    inventory["This catalog's inventory<br/>Bookwarehouse, S3 storage"]
+    inventory["This catalog's inventory<br/>Bookwarehouse, S3, Infinidysk"]
     catalogtab["Plugins page, Catalog tab"]
     storagetab["Plugins page, Storage tab:<br/>Add source"]
     server["Your Bloem server"]
@@ -83,13 +84,14 @@ flowchart LR
   installed keeps it; see
   [how to use the plugin catalogs](docs/user-guide.md).
 
-## The seven plugins
+## The eight plugins
 
 | Plugin | What it does | How it is installed | Runs on |
 | --- | --- | --- | --- |
 | [Pastime 0.5.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.1) | Sends what each connected profile watches to Pastime, a separate watch-tracking service, and brings Pastime's plays, resume points, favourites, watchlist and ratings back, with the removals made in Pastime. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Bookwarehouse 0.5.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1) | Lets a library read EPUB and PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service. | Native storage provider, from the inventory | Linux (amd64, arm64), macOS (arm64) |
 | [S3 storage 0.4.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5) | Lets a library read files from one S3 bucket, or from every bucket its keys can list. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64) |
+| [Infinidysk storage 0.1.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.0) | Lets a movie or series library (or fallback root) browse and stream files directly from an Infinidysk server over HTTP Range reads, with optional local symlink-tree browsing. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64), macOS (arm64) |
 | [Bookwarehouse ebook requests 0.1.6](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Audiobook requests 0.1.4](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.4) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
 | [Sonarr & Radarr Requests 0.2.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1) | Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
@@ -112,7 +114,7 @@ The ordinary plugins appear once a server knows this catalog's feed:
 4. Choose **Add**. Pastime, Sonarr & Radarr Requests, Bookwarehouse ebook requests,
    Audiobook requests and Trakt now appear in the catalog, ready to install.
 
-The two storage plugins skip this step: Bloem Server reads the inventory from a
+The three storage plugins skip this step: Bloem Server reads the inventory from a
 fixed address of its own.
 
 ### Pastime
@@ -229,7 +231,7 @@ This build has its own plugin ID, `bloem.watchprovider.trakt`. Bloem Server neve
 Silo's `silo.watchprovider.trakt`, and connections made with it do not carry over:
 each profile signs in again.
 
-### Bookwarehouse and S3 storage
+### Bookwarehouse, S3 and Infinidysk storage
 
 1. Open **Integrations → Plugins** and the **Storage** tab, then choose **Add
    source**.
@@ -242,10 +244,10 @@ Bloem Server trusts a storage release only after checking it against the invento
 ```mermaid
 flowchart TD
     read["Bloem reads plugins.json<br/>from this catalog"]
-    known{"Bookwarehouse<br/>or S3?"}
+    known{"Bookwarehouse, S3<br/>or Infinidysk?"}
     link{"Link points at this catalog's<br/>release, checksum well formed?"}
     manifest{"The release's manifest names<br/>the same plugin and version?"}
-    s3{"S3: has the operator<br/>pinned this checksum?"}
+    s3{"S3 / Infinidysk: has the<br/>operator pinned this checksum?"}
     offer["Offered under Add source"]
     install["On install: download it and<br/>compare its fingerprint"]
     ok["Installed"]
@@ -265,14 +267,15 @@ flowchart TD
 
 - **Bookwarehouse** is offered as soon as its release is listed. No operator
   approval or restart is needed.
-- **S3 storage** is offered only after the **operator**, the person who runs the
-  server program, pins its checksum in the server's approvals file. See Bloem
+- **S3 storage** and **Infinidysk storage** are offered only after the **operator**, the person who runs the
+  server program, pins their checksum in the server's approvals file. See Bloem
   Server's
   [storage sources](https://github.com/Bloem-Studios/bloem-server/blob/main/docs/architecture/bloem-storage-sources.md)
-  page. The server offers the release for its own platform, Linux amd64 or arm64. S3 reads
-  **immutable object versions** by default, so a file can't change under a reader.
+  page. S3 reads **immutable object versions** by default, so a file can't change under a reader.
   **Checked ETag** reads, for buckets without versions, need an explicit opt-in and
-  cannot prove the bytes are unchanged.
+  cannot prove the bytes are unchanged. Infinidysk reads files directly over HTTP
+  `Range` GET requests to `/.ids/` using its JSON API (or an optional local symlink tree
+  configured by a platform administrator) without requiring a WebDAV FUSE mount.
 
 ## What a release contains
 
@@ -281,6 +284,7 @@ flowchart TD
 | Pastime 0.5.1 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Bookwarehouse 0.5.1 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | S3 storage 0.4.5 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
+| Infinidysk storage 0.1.0 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Bookwarehouse ebook requests 0.1.6 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Audiobook requests 0.1.4 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Sonarr & Radarr Requests 0.2.1 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
@@ -325,7 +329,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | Feed | `manifest.json`, a `RepositoryIndex` of `CatalogPackage` entries (`catalog/catalog.go`) |
 | Inventory | `plugins.json`, `schema_version` 1 |
 | Ordinary plugin | `installation_mode: "ordinary"` in `plugins.json` |
-| Native storage provider | `installation_mode: "native"`, serving `bloem.plugin.v1.StorageProvider`; plugin IDs `bloem.storage.bookwarehouse` and `bloem.storage.s3` |
+| Native storage provider | `installation_mode: "native"`, serving `bloem.plugin.v1.StorageProvider`; plugin IDs `bloem.storage.bookwarehouse`, `bloem.storage.s3` and `bloem.storage.infinidysk` |
 | Release | a GitHub release in this repository, tagged `<name>-v<version>`, such as `bookwarehouse-v0.5.1` |
 | Checksum | SHA-256, in each release's `checksums.txt` and in `binaries["<os>/<arch>"].checksum` |
 | Silo maintained, Approved community | Bloem Server's `DefaultRepositoryURL` and `ApprovedCommunityRepositoryURL` (`internal/plugins/catalog_channels.go`); the switch is the setting `plugins.include_approved_community_plugins` |
@@ -344,6 +348,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | [Pastime](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.1) | 0.5.1 | Plugin catalog; Pastime at schema 63 (69 for the watchlist order), Pastime address and one Connect Silo key per profile required |
 | [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1) | 0.5.1 | Native storage installer; Bloem Server admits the listed release after verifying its URL, checksum and release manifest |
 | [S3 storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5) | 0.4.5 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and source configuration required |
+| [Infinidysk storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.0) | 0.1.0 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and Infinidysk connection configuration required |
 | [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | 0.1.6 | Plugin catalog; connection, organization policy and native ebook library binding required |
 | [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.4) | 0.1.4 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
 | [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1) | 0.2.1 | Plugin catalog; one Radarr or Sonarr server connection per server required |
@@ -377,10 +382,10 @@ the ordinary manifest with fabricated capabilities. The Pastime, Sonarr & Radarr
 also carry the linux/amd64 digest in `manifest.checksum`; the others leave it empty and rely on
 per-platform checksums.
 
-[`plugins.json`](plugins.json) (`schema_version` 1) lists all seven releases. Each
+[`plugins.json`](plugins.json) (`schema_version` 1) lists all eight releases. Each
 entry has `plugin_id`, `display_name`, `repository_url`, `source_version`, `sdk_version`,
 `installation_mode`, `status`, `summary`, `requirements`, `license_spdx` (`AGPL-3.0-only`
-for all seven releases listed here), `source_visibility` (`public` or `release_archive`
+for all eight releases listed here), `source_visibility` (`public` or `release_archive`
 for releases carrying their source archive), `release_url`, `checksums_url` and `binaries`.
 
 | `plugin_id` | `source_version` | `sdk_version` | `installation_mode` | `status` |
@@ -388,6 +393,7 @@ for releases carrying their source archive), `release_url`, `checksums_url` and 
 | `bloem.pastime` | 0.5.1 | 0.28.0 | `ordinary` | `requires_connection_and_policy` |
 | `bloem.storage.bookwarehouse` | 0.5.1 | 0.29.0 | `native` | `requires_native_approval` |
 | `bloem.storage.s3` | 0.4.5 | 0.27.0 | `native` | `requires_native_approval` |
+| `bloem.storage.infinidysk` | 0.1.0 | 0.29.1 | `native` | `requires_native_approval` |
 | `bloem.requests.bookwarehouse` | 0.1.6 | 0.26.0 | `ordinary` | `requires_connection_and_policy` |
 | `bloem.requests.audiobooks` | 0.1.4 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |
 | `bloem.requests.arr` | 0.2.1 | 0.29.1 | `ordinary` | `requires_connection` |
@@ -402,12 +408,13 @@ catalogued, non-missing files.
 
 Bloem Server's native storage catalog (`internal/plugins/bloem_storage_catalog.go`)
 fetches `https://raw.githubusercontent.com/Bloem-Studios/bloem-plugins/main/plugins.json`
-(at most 1 MiB, refreshed at most once a minute) and reads only two entries:
+(at most 1 MiB, refreshed at most once a minute) and reads only three entries:
 
 | `plugin_id` | Artifact key prefix | Release tag | Needs a pin |
 | --- | --- | --- | --- |
 | `bloem.storage.bookwarehouse` | `bookwarehouse` | `bookwarehouse-v<version>` | no |
 | `bloem.storage.s3` | `s3` | `s3-v<version>` | yes |
+| `bloem.storage.infinidysk` | `infinidysk` | `infinidysk-v<version>` | yes |
 
 For each, it takes the binary for the server's own `<os>/<arch>`; a release without
 one is skipped. The URL must be exactly
@@ -516,19 +523,22 @@ only the default organization, and ordinary plugin installations are always
 platform-owned, so acquisition runs only for the default organization. A download
 root may hold at most 10,000 files (`audiobookMaxRootFiles`).
 
-**Bookwarehouse storage** (`bloem.storage.bookwarehouse`) and **S3 storage**
-(`bloem.storage.s3`): see [how to install Bookwarehouse](docs/bookwarehouse-installation.md)
+**Bookwarehouse storage** (`bloem.storage.bookwarehouse`), **S3 storage**
+(`bloem.storage.s3`) and **Infinidysk storage** (`bloem.storage.infinidysk`): see [how to install Bookwarehouse](docs/bookwarehouse-installation.md)
 and Bloem Server's
 [native storage](https://github.com/Bloem-Studios/bloem-server/blob/main/docs/architecture/bloem-native-storage.md)
 page. S3 lets a source leave its bucket empty to cover every bucket its keys
 can list. It requires immutable object versions by default; checked ETag reads
 (`connection.revision_mode: "checked-etag"`) require explicit opt-in and cannot
-prove unchanged bytes.
+prove unchanged bytes. Infinidysk storage reads directory metadata from Infinidysk's
+JSON API (or an optional local symlink tree configured by a platform administrator)
+and streams bytes over authenticated HTTP `Range` requests to `/.ids/`, usable both
+for standalone video libraries and for native fallback roots.
 
 ### Development
 
 The catalog code (`catalog/`, `cmd/update-catalog/`) is Apache-2.0 ([LICENSE](LICENSE),
-provenance in [NOTICE](NOTICE)). All seven plugin releases listed here are under the
+provenance in [NOTICE](NOTICE)). All eight plugin releases listed here are under the
 GNU AGPL v3, each carrying its `LICENSE` and source archive.
 Third-party components retain their own licenses.
 
@@ -543,7 +553,7 @@ GOWORK=off go build ./...
 
 CI (`.github/workflows/ci.yml`) runs the same three commands. The tests pin the
 catalog's contents: `TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites`
-(the seven `plugins.json` entries, their source repositories, versions, SDK versions,
+(the eight `plugins.json` entries, their source repositories, versions, SDK versions,
 modes and statuses), `TestCustomCatalogDoesNotDuplicateSiloOrAdvertiseUnreadyNativePlugins`
 (exactly the five ordinary plugins in `manifest.json`) and
 `TestModuleUsesBloemIdentityAndTaggedSDK`. A new release changes the matching test

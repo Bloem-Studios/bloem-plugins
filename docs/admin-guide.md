@@ -24,7 +24,7 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   **feed** for ordinary plugins. Keep them separate.
 
 Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1, Bookwarehouse ebook requests 0.1.6,
-Audiobook requests 0.1.4 and Trakt 0.3.4 are in the feed. Bookwarehouse 0.5.1 and S3 storage 0.4.5 are only in the inventory:
+Audiobook requests 0.1.4 and Trakt 0.3.4 are in the feed. Bookwarehouse 0.5.1, S3 storage 0.4.5 and Infinidysk storage 0.1.0 are only in the inventory:
 they use Bloem Server's separate native storage path.
 
 ## Listing a new release
@@ -126,14 +126,14 @@ existing Bookwarehouse sources stay on 0.5.1 until an administrator upgrades the
 Maintain `plugins.json` as the custom source inventory: stable plugin ID, source
 repository, public binary release, source version, SDK version,
 installation mode, status and prerequisites. Keep it separate from the installable
-`manifest.json` feed. Bloem Server reads `plugins.json` from `main` for the two
+`manifest.json` feed. Bloem Server reads `plugins.json` from `main` for the three
 native storage providers, so their entries must keep the exact release URLs
 (`https://github.com/Bloem-Studios/bloem-plugins/releases/download/<tag>/plugin-<os>-<arch>`),
-lowercase SHA-256 checksums and tag prefixes `bookwarehouse-v` and `s3-v`, and each
+lowercase SHA-256 checksums and tag prefixes `bookwarehouse-v`, `s3-v` and `infinidysk-v`, and each
 release must carry `manifest.json` naming the same plugin ID and version (see
 [how Bloem Server reads the inventory](../README.md#how-bloem-server-reads-the-inventory)).
 `TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites` pins
-`schema_version` 1, exactly seven entries and, for each, its source repository under
+`schema_version` 1, exactly eight entries and, for each, its source repository under
 `https://github.com/Bloem-Studios/`, source version, SDK version, installation mode,
 status and a nonempty requirements list.
 
