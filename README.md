@@ -379,9 +379,9 @@ to `{url, checksum}`. It lists exactly `bloem.pastime`, `bloem.requests.arr`,
 `bloem.watchprovider.trakt`, sorted by plugin ID. Native Bookwarehouse, S3 and Infinidysk
 storage have no ordinary plugin capabilities (their manifests declare none)
 and must use the native StorageProvider installation path; none of them are inserted into
-the ordinary manifest with fabricated capabilities. The Pastime, Sonarr & Radarr Requests and Trakt entries
-also carry the linux/amd64 digest in `manifest.checksum`; the others leave it empty and rely on
-per-platform checksums.
+the ordinary manifest with fabricated capabilities. All five feed entries
+carry the linux/amd64 digest in `manifest.checksum`, alongside per-platform
+checksums in `binaries`.
 
 [`plugins.json`](plugins.json) (`schema_version` 1) lists all eight releases. Each
 entry has `plugin_id`, `display_name`, `repository_url`, `source_version`, `sdk_version`,
@@ -424,10 +424,10 @@ one is skipped. The URL must be exactly
 or the refresh fails. It then reads the release's `manifest.json` (at most 1 MiB),
 which must name the same plugin ID and version. An S3 or Infinidysk row is considered only when
 its checksum and version match an artifact pinned in the host's static approvals
-(`BLOEM_NATIVE_STORAGE_APPROVALS`); its served manifest must also carry that
-checksum, and the pinned manifest is used, never the served one. A Bookwarehouse
-row's manifest takes the row's checksum. A served manifest that names any binary of the same
-release passes, so the row is offered on every platform the release builds. The
+(`BLOEM_NATIVE_STORAGE_APPROVALS`); its served manifest must name a binary checksum of that same release,
+and the pinned manifest is used, never the served one. A Bookwarehouse
+row's manifest takes the row's checksum. Because a served manifest that names any binary of the same
+release passes, the row is offered on every platform the release builds. The
 artifact key is
 `<prefix>-<version>-<os>-<arch>-<sha256>`. Verified rows are cached in
 `native-catalog.json` under the native installation root. Installing downloads the

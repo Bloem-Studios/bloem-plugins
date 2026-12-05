@@ -14,8 +14,7 @@ never appears in the plugin **Catalog** tab, and nobody should list it there wit
 made-up capabilities. A server installs it from the **Storage** tab, from this
 catalog's inventory, `plugins.json`.
 
-One installation serves one kind of book. Install it once for ebooks and once more
-for audiobooks.
+One installation serves one content kind (`ebooks`, `audiobooks`, `manga` or `comics`). Install a separate source for each content kind you want to serve.
 
 ## The usual way: from the Storage tab
 
@@ -102,8 +101,8 @@ own copies.
 | Bookwarehouse storage plugin | plugin ID `bloem.storage.bookwarehouse`, serving `bloem.plugin.v1.StorageProvider` |
 | Inventory | `plugins.json`, read by Bloem Server's native storage catalog (`internal/plugins/bloem_storage_catalog.go`) |
 | Approvals file | the JSON file named by `BLOEM_NATIVE_STORAGE_APPROVALS` (`nativestorage.LoadApprovals`) |
-| Storage source | `bloem_storage_sources`; an installation in `plugin_installations` marked native in `bloem_storage_installations` |
-| Ebooks or audiobooks | `config.connection.content`: `ebooks` (the default) or `audiobooks` |
+| Storage source | `bloem_storage_sources`; an installation in `bloem_storage_installations` (with its configs and archives) |
+| Content kind | `config.connection.content`: `ebooks` (the default), `audiobooks`, `manga` or `comics` (`root`, `audio-root`, `manga-root`, `comics-root`) |
 | Native storage administration | `/api/bloem/v2/admin/platform/native-storage` and `/api/bloem/v2/admin/organization/native-storage` |
 | Cover cache | the Redis named by `BLOEM_STORAGE_COVER_CACHE_URL` |
 
@@ -117,7 +116,7 @@ Bloem Server admits Bookwarehouse releases listed in `plugins.json` automaticall
 after checking the URL, checksum and release `manifest.json` (see
 [how Bloem Server reads the inventory](../README.md#how-bloem-server-reads-the-inventory)).
 `BLOEM_NATIVE_STORAGE_APPROVALS` is optional for those releases. It holds manually
-supplied additional artifacts, and the pins that S3 catalog releases need.
+supplied additional artifacts, and the pins that S3 and Infinidysk catalog releases need.
 
 For a manually supplied executable, an operator must review the exact executable,
 its `manifest` output, SHA-256, OS and architecture. The included example map does
@@ -169,7 +168,8 @@ it adds `catalog` and `config_schema` to each.
 
 The protected connection object belongs under `config.connection`; it contains the
 Bookwarehouse `base_url`, `api_key`, `source_id` and `source_name`, and `content`:
-`ebooks` (the default) or `audiobooks`. Use a separate installation for each; do not
+`ebooks` (the default), `audiobooks`, `manga` or `comics` (with matching `root_entry_id`:
+`root`, `audio-root`, `manga-root` or `comics-root`). Use a separate installation for each; do not
 change `content` on a populated source. Keep credentials in backend configuration;
 never place them in catalog metadata or release files. `provider_source_id` must
 match the configured source ID.
@@ -185,9 +185,8 @@ it. Backend acceptance must verify real listing, metadata, cover and download
 behavior. Browsing below the ebook format folders also requires the Bookwarehouse
 `GET /api/v1/books/folders` operation; a root listing alone does not exercise it.
 
-The `plugins.json` requirements for this release include "Operator approval of the
-exact packaged plugin version and binary SHA-256". That approval applies only to the
-manual path; the catalog path needs none.
+In `plugins.json`, Bookwarehouse catalog releases are admitted automatically;
+operator approval of the exact version and binary SHA-256 applies only to the manual upload path.
 
 <a id="ebook-cover-cache"></a>
 
@@ -205,7 +204,7 @@ persistence and no published port.
 
 ### Related pages
 
-- [How the Bloem plugin catalog works](../README.md): the five plugins and the
+- [How the Bloem plugin catalog works](../README.md): the eight plugins and the
   inventory.
 - Bloem Server:
   [storage sources](https://github.com/Bloem-Studios/bloem-server/blob/main/docs/architecture/bloem-storage-sources.md)

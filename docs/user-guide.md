@@ -24,7 +24,7 @@ flowchart TD
     arr -->|yes| ac
     arr -->|no| storage
     storage -->|yes| st
-    storage -->|"no: Pastime, ebook or<br/>audiobook requests"| feed
+    storage -->|"no: Pastime, Trakt, Arr,<br/>ebook or audiobook requests"| feed
 ```
 
 - **Silo maintained.** Silo's own catalog. Every Bloem server lists it, and it is
@@ -33,10 +33,12 @@ flowchart TD
   Bloem's.
 - **Approved community.** Silo's catalog of community plugins that Silo's
   maintainers reviewed. It is off until an administrator switches on **Include
-  approved community plugins** on the **Catalog** tab. Silo keeps its Arr and Seerr
-  request plugins there, and Bloem offers them only from there.
+  approved community plugins** on the **Catalog** tab. Silo keeps its Seerr and
+  upstream Arr request plugins there (Bloem also ships its own `bloem.requests.arr`
+  build in Bloem's feed for proxied Radarr/Sonarr setups).
 - **Bloem's catalog.** This repository, for Bloem Studios' own plugins. Its
-  **feed** lists Pastime, Bookwarehouse ebook requests and Audiobook requests once
+  **feed** lists Pastime, Sonarr & Radarr Requests, Bookwarehouse ebook requests,
+  Audiobook requests and Trakt once
   an administrator adds it as a repository. Its **inventory** lists every release,
   and Bloem Server reads it by itself to offer Bookwarehouse, S3 and Infinidysk storage under
   **Add source**.
