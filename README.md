@@ -89,7 +89,7 @@ flowchart LR
 | Plugin | What it does | How it is installed | Runs on |
 | --- | --- | --- | --- |
 | [Pastime 0.5.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.1) | Sends what each connected profile watches to Pastime, a separate watch-tracking service, and brings Pastime's plays, resume points, favourites, watchlist and ratings back, with the removals made in Pastime. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
-| [Bookwarehouse 0.5.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1) | Lets a library read EPUB and PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service. | Native storage provider, from the inventory | Linux (amd64, arm64), macOS (arm64) |
+| [Bookwarehouse 0.5.2](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.2) | Lets a library read EPUB and PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service, and routes ebook and audiobook requests. | Native storage provider, from the inventory | Linux (amd64, arm64), macOS (arm64) |
 | [S3 storage 0.4.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5) | Lets a library read files from one S3 bucket, or from every bucket its keys can list. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64) |
 | [Infinidysk storage 0.1.6](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.6) | Lets a movie or series library (or fallback root) browse and stream files directly from an Infinidysk server over HTTP Range reads, with optional local symlink-tree browsing. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64), macOS (arm64) |
 | [Bookwarehouse ebook requests 0.1.6](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
@@ -283,7 +283,7 @@ flowchart TD
 | Release | Programs | Checksums | Licence terms and source | Build record |
 | --- | --- | --- | --- | --- |
 | Pastime 0.5.1 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
-| Bookwarehouse 0.5.1 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
+| Bookwarehouse 0.5.2 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | S3 storage 0.4.5 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Infinidysk storage 0.1.6 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Bookwarehouse ebook requests 0.1.6 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
@@ -331,7 +331,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | Inventory | `plugins.json`, `schema_version` 1 |
 | Ordinary plugin | `installation_mode: "ordinary"` in `plugins.json` |
 | Native storage provider | `installation_mode: "native"`, serving `bloem.plugin.v1.StorageProvider`; plugin IDs `bloem.storage.bookwarehouse`, `bloem.storage.s3` and `bloem.storage.infinidysk` |
-| Release | a GitHub release in this repository, tagged `<name>-v<version>`, such as `bookwarehouse-v0.5.1` |
+| Release | a GitHub release in this repository, tagged `<name>-v<version>`, such as `bookwarehouse-v0.5.2` |
 | Checksum | SHA-256, in each release's `checksums.txt` and in `binaries["<os>/<arch>"].checksum` |
 | Silo maintained, Approved community | Bloem Server's `DefaultRepositoryURL` and `ApprovedCommunityRepositoryURL` (`internal/plugins/catalog_channels.go`); the switch is the setting `plugins.include_approved_community_plugins` |
 | Watch sync | the `watch_sync_provider.v1` capability |
@@ -347,7 +347,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | Plugin | Version | Install path |
 | --- | --- | --- |
 | [Pastime](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/pastime-v0.5.1) | 0.5.1 | Plugin catalog; Pastime at schema 63 (69 for the watchlist order), Pastime address and one Connect Silo key per profile required |
-| [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1) | 0.5.1 | Native storage installer; Bloem Server admits the listed release after verifying its URL, checksum and release manifest |
+| [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.2) | 0.5.2 | Native storage installer; Bloem Server admits the listed release after verifying its URL, checksum and release manifest |
 | [S3 storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5) | 0.4.5 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and source configuration required |
 | [Infinidysk storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.6) | 0.1.6 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and Infinidysk connection configuration required |
 | [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | 0.1.6 | Plugin catalog; connection, organization policy and native ebook library binding required |

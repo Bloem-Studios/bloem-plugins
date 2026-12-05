@@ -38,35 +38,35 @@
       "plugin_id": "bloem.storage.bookwarehouse",
       "display_name": "Bookwarehouse",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-bookwarehouse",
-      "source_version": "0.5.1",
-      "sdk_version": "0.29.0",
+      "source_version": "0.5.2",
+      "sdk_version": "0.29.3",
       "installation_mode": "native",
       "status": "requires_native_approval",
-      "summary": "Native storage for EPUB/PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service.",
+      "summary": "Native storage for EPUB/PDF ebooks, audiobooks, manga and comics from a Bookwarehouse book service, plus ebook and audiobook request routing.",
       "requirements": [
         "Bloem native StorageProvider host support.",
         "Catalog releases are admitted automatically; a build uploaded by hand needs operator approval of its exact version and binary SHA-256.",
         "Backend Bookwarehouse connection configuration and acceptance checks. Each content kind (ebooks, audiobooks, manga, comics) is its own installation with its own source ID.",
-        "Browsing below the ebook format folders requires the Bookwarehouse GET /api/v1/books/folders operation.",
+        "Browsing below the ebook format folders requires the Bookwarehouse GET /api/v1/books/folders operation (top-level epub/pdf browsing falls back to an empty list when absent).",
         "Manga and comics fill manga libraries, which need a Bloem Server that builds manga libraries from storage sources.",
-        "Its request_router.v1 declarations are not used by Bloem Server, which sends book requests only to the Bookwarehouse ebook requests and Audiobook requests plugins."
+        "Its request_router.v1 declarations (ebooks and audiobooks) are dispatched directly by Bloem Server over the native storage runtime, reusing the storage source's Bookwarehouse URL and API key."
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "release_archive",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.1",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.1/checksums.txt",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.2",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.2/checksums.txt",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.1/plugin-linux-amd64",
-          "checksum": "e0c36a292c84c5f87df340197ab5e7764d897d2fa4a35cf72fef8f7f7560bd3f"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.2/plugin-linux-amd64",
+          "checksum": "2efd04f7d9280e3846963994c363e9748365c4d7aa6f4b21111df9c791938ac7"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.1/plugin-linux-arm64",
-          "checksum": "41732f3c13f78beb87744d86fa79096bb384b1c4f0950454ad14ba85e0ec5fae"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.2/plugin-linux-arm64",
+          "checksum": "28dd0cf45b8cd95893f5dab46bf5d158c621a676650693127275d2260413d724"
         },
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.1/plugin-darwin-arm64",
-          "checksum": "04564a3d2375fe3715babf6b215caca74d295766d38f61a944edbd7b03599820"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.2/plugin-darwin-arm64",
+          "checksum": "fd1ee56811e226e06ce69725052ef4d30ad1ca79cfd7560e8af8191ba6d072a9"
         }
       }
     },

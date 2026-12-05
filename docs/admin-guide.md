@@ -24,7 +24,7 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   **feed** for ordinary plugins. Keep them separate.
 
 Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1, Bookwarehouse ebook requests 0.1.6,
-Audiobook requests 0.1.5 and Trakt 0.3.4 are in the feed. Bookwarehouse 0.5.1, S3 storage 0.4.5 and Infinidysk storage 0.1.6 are only in the inventory:
+Audiobook requests 0.1.5 and Trakt 0.3.4 are in the feed. Bookwarehouse 0.5.2, S3 storage 0.4.5 and Infinidysk storage 0.1.6 are only in the inventory:
 they use Bloem Server's separate native storage path.
 
 ## Listing a new release
@@ -46,7 +46,7 @@ flowchart LR
    `checksums.txt`, the licence terms, the third-party notices, the build record and
    the program's own manifest.
 2. Publish a GitHub release in this repository, tagged with the plugin's name and
-   version, such as `bookwarehouse-v0.5.1`.
+   version, such as `bookwarehouse-v0.5.2`.
 3. Point the plugin's `plugins.json` entry at the new release: version, release
    links and checksums. Check every checksum against the published files.
 4. For an ordinary plugin, update its `manifest.json` entry the same way.

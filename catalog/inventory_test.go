@@ -30,7 +30,7 @@ func TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites(t *testing.
 		t.Fatal("expected eight custom inventory entries with schema version 1")
 	}
 	expected := map[string]struct{ repo, version, sdk, mode, status string }{
-		"bloem.storage.bookwarehouse":  {"bloem-plugin-bookwarehouse", "0.5.1", "0.29.0", "native", "requires_native_approval"},
+		"bloem.storage.bookwarehouse":  {"bloem-plugin-bookwarehouse", "0.5.2", "0.29.3", "native", "requires_native_approval"},
 		"bloem.storage.s3":             {"bloem-storage-s3", "0.4.5", "0.27.0", "native", "requires_native_approval"},
 		"bloem.storage.infinidysk":     {"bloem-storage-infinidysk", "0.1.6", "0.29.3", "native", "requires_native_approval"},
 		"bloem.requests.bookwarehouse": {"bloem-plugin-requests-bookwarehouse", "0.1.6", "0.26.0", "ordinary", "requires_connection_and_policy"},
