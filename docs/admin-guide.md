@@ -23,8 +23,8 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   version, installation mode, status and prerequisites. `manifest.json` is the
   **feed** for ordinary plugins. Keep them separate.
 
-Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1, Switchyard 0.1.1, Bookwarehouse ebook requests 0.1.6,
-Audiobook requests 0.1.5 and Trakt 0.3.4 are in the feed. Bookwarehouse 0.5.2, S3 storage 0.4.6 and Infinidysk storage 0.1.7 are only in the inventory:
+Pastime 0.5.2, Sonarr & Radarr Requests 0.2.2, Switchyard 0.1.1, Bookwarehouse ebook requests 0.1.7,
+Audiobook requests 0.1.6 and Trakt 0.3.5 are in the feed. Bookwarehouse 0.5.3, S3 storage 0.4.7 and Infinidysk storage 0.1.8 are only in the inventory:
 they use Bloem Server's separate native storage path.
 
 ## Listing a new release
@@ -184,7 +184,7 @@ string out. For an allowed repository it:
    sorted by plugin ID (`catalog.UpsertPackage`).
 
 Because the tag must be `v<version>`, the prefixed tags of the releases hosted here
-(`pastime-v0.5.1` and so on) are outside its path; they are maintained by hand.
+(`pastime-v0.5.2` and so on) are outside its path; they are maintained by hand.
 
 ### Update Catalog workflow
 

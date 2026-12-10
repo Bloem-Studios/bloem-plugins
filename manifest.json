@@ -3,8 +3,8 @@
     {
       "manifest": {
         "plugin_id": "bloem.pastime",
-        "version": "0.5.1",
-        "checksum": "8ba4cdb2b29ee290bf1904a8635a6695aaab75a0ed125187f2f36bfdc269d5d7",
+        "version": "0.5.2",
+        "checksum": "82ba855821740036dc2773371ec6792239bd10cccb3b1621a356c5c23221e27b",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -97,27 +97,27 @@
         }
       },
       "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.1/checksums.txt",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.2/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.1/plugin-darwin-arm64",
-          "checksum": "44e50031b0eab7a987e22793b3f1efdcaa2be2bd0c2519e6fdd549362daff569"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.2/plugin-darwin-arm64",
+          "checksum": "fb887b1a59ec993bad6257e10d4a461e32f3620d9ac126dda38c063e11913dfa"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.1/plugin-linux-amd64",
-          "checksum": "8ba4cdb2b29ee290bf1904a8635a6695aaab75a0ed125187f2f36bfdc269d5d7"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.2/plugin-linux-amd64",
+          "checksum": "82ba855821740036dc2773371ec6792239bd10cccb3b1621a356c5c23221e27b"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.1/plugin-linux-arm64",
-          "checksum": "bbca12c0365b0f69665e9ba0b1002feeaf88c28d719ea2872e22b810ae0371c7"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/pastime-v0.5.2/plugin-linux-arm64",
+          "checksum": "fd16a951eb636e4db9482bf0824506ebd92472810ec96041dc1dbc35789963f7"
         }
       }
     },
     {
       "manifest": {
         "plugin_id": "bloem.requests.arr",
-        "version": "0.2.1",
-        "checksum": "58f9cc00cbb133d992ec16feec294e851fdd77a3eb4bf244b6edb4afa85b3ab2",
+        "version": "0.2.2",
+        "checksum": "7384a2f588796400506358fa5984cf9e45810d7883faa41678db3d032ce9d5e6",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -445,27 +445,27 @@
         }
       },
       "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.1/checksums.txt",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.2/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.1/plugin-darwin-arm64",
-          "checksum": "ffa03755852610d80256cca50f023b0c61883c902c3a8ad58437943df112ced4"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.2/plugin-darwin-arm64",
+          "checksum": "f3f802085f2e4b98256bb5d3394931abb925e6f50944490016c64a7ac4a44337"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.1/plugin-linux-amd64",
-          "checksum": "58f9cc00cbb133d992ec16feec294e851fdd77a3eb4bf244b6edb4afa85b3ab2"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.2/plugin-linux-amd64",
+          "checksum": "7384a2f588796400506358fa5984cf9e45810d7883faa41678db3d032ce9d5e6"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.1/plugin-linux-arm64",
-          "checksum": "7ab145428473c2e575b19188dffa11cc9d40dadb891e7e80e116ac3402271e53"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.2/plugin-linux-arm64",
+          "checksum": "aca1ad2802a534d7f7bf2cdafffee5bf2b81810b143dcb2176436a372995284c"
         }
       }
     },
     {
       "manifest": {
         "plugin_id": "bloem.requests.audiobooks",
-        "version": "0.1.5",
-        "checksum": "f14dad03a280fef9be98f6506a777f2e2391adf417a436d1db75d15f65c39a02",
+        "version": "0.1.6",
+        "checksum": "3d0a635db72d2276959698c13da86c96ba4a0fd5ce1d759217880f54afdf737d",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -1000,7 +1000,7 @@
           }
         ],
         "metadata": {
-          "source_revision": "81978975f51fec6a7d23d534b9a4116ca4dee871"
+          "source_revision": "706eaa7e8b550f9eb47891925bd5f9c837abecfc"
         },
         "category": "Books/Audiobooks",
         "presentation": {
@@ -1018,22 +1018,23 @@
         }
       },
       "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/checksums.txt",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.6/checksums.txt",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/plugin-linux-amd64",
-          "checksum": "f14dad03a280fef9be98f6506a777f2e2391adf417a436d1db75d15f65c39a02"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.6/plugin-linux-amd64",
+          "checksum": "3d0a635db72d2276959698c13da86c96ba4a0fd5ce1d759217880f54afdf737d"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.5/plugin-linux-arm64",
-          "checksum": "75e7e803c4b6f72aa630b5199eadb0dd90818c274ec80eb826b34bb2989f63cd"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-audiobooks-v0.1.6/plugin-linux-arm64",
+          "checksum": "0bb3728460f4aba9d66f408200fe16c05118e24cb4017ee823245190dad5c9f2"
         }
       }
     },
     {
       "manifest": {
         "plugin_id": "bloem.requests.bookwarehouse",
-        "version": "0.1.6",
+        "version": "0.1.7",
+        "checksum": "2b74ead896c06ee67f192eef8140649d810bf4285624ae39881a2b1bb32b33aa",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -1054,7 +1055,7 @@
             "type": "request_router.v1",
             "id": "bookwarehouse",
             "display_name": "Bookwarehouse ebook requests",
-            "description": "Request ISBN ebooks and track backend acquisition independently of library presence.",
+            "description": "Request ebooks by ISBN and follow their progress in Bookwarehouse, even before they are in a library.",
             "config_schema": [
               {
                 "key": "connection",
@@ -1065,14 +1066,14 @@
                     {
                       "key": "allow_http",
                       "label": "Allow HTTP",
-                      "description": "Permit unencrypted HTTP for a trusted connection.",
+                      "description": "Connect over unencrypted http. Only on a network you trust.",
                       "control": 5,
                       "default_value": false
                     },
                     {
                       "key": "allow_pdf",
                       "label": "Allow PDF",
-                      "description": "Permit PDF requests on this connection.",
+                      "description": "Let people request PDFs, not only EPUBs.",
                       "control": 5,
                       "default_value": false
                     },
@@ -1115,37 +1116,78 @@
                 }
               }
             }
+          },
+          {
+            "type": "request_router.v1",
+            "id": "audiobooks",
+            "display_name": "Bookwarehouse audiobook requests",
+            "description": "Request audiobooks by title and author through Bookwarehouse and follow them until Bookwarehouse has them.",
+            "config_schema": [
+              {
+                "key": "connection",
+                "title": "Bookwarehouse audiobook request connection",
+                "json_schema": "{\"type\":\"object\",\"properties\":{\"allow_http\":{\"type\":\"boolean\",\"default\":false}},\"additionalProperties\":false}",
+                "admin_form": {
+                  "fields": [
+                    {
+                      "key": "allow_http",
+                      "label": "Allow HTTP",
+                      "description": "Connect over unencrypted http. Only on a network you trust.",
+                      "control": 5,
+                      "default_value": false
+                    }
+                  ]
+                }
+              }
+            ],
+            "metadata": {
+              "supported_media_types": [
+                "audiobook"
+              ]
+            },
+            "request_router": {
+              "wording": {
+                "step": "Acquiring",
+                "queued": {
+                  "label": "Requested",
+                  "detail": "Bookwarehouse has asked for the audiobook."
+                },
+                "downloading": {
+                  "label": "Downloading",
+                  "detail": "Bookwarehouse is downloading the audiobook."
+                }
+              }
+            }
           }
         ],
         "presentation": {
-          "display_name": "Bookwarehouse ebook requests",
-          "summary": "Routes approved ebook requests to Bookwarehouse.",
-          "description_markdown": "Requests EPUB ebooks by ISBN and tracks Bookwarehouse acquisition separately from availability in a Bloem library.",
-          "setup_markdown": "Configure a Bookwarehouse connection, enable the ebook request policy for the organization, and bind the native ebook library. Ebook requests are disabled by default and serve the default organization only. Audiobook requests are handled by the separate Audiobook requests plugin.",
+          "display_name": "Bookwarehouse book requests",
+          "summary": "Routes approved ebook and audiobook requests to Bookwarehouse.",
+          "description_markdown": "Requests EPUB ebooks by ISBN and audiobooks by title and author, and tracks Bookwarehouse acquisition separately from availability in a Bloem library.",
+          "setup_markdown": "Configure a Bookwarehouse connection for each kind. Ebooks: enable the ebook request policy for the organization and bind the native ebook library; ebook requests are disabled by default and serve the default organization only. Audiobooks: add a Bookwarehouse audiobook connection under audiobook requests and bind the Bookwarehouse audiobook library. Audiobook requests need a key with the monitoring.request and books.read permissions, which Bookwarehouse's User role has.",
           "homepage_url": "https://github.com/Bloem-Studios/bloem-plugins",
           "source_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-bookwarehouse",
-          "support_url": "https://github.com/Bloem-Studios/bloem-plugins/issues",
+          "support_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-bookwarehouse",
           "changelog_url": "https://github.com/Bloem-Studios/bloem-plugins/releases",
           "publisher_name": "Bloem Studios",
           "publisher_url": "https://github.com/Bloem-Studios",
-          "license_spdx": "LicenseRef-Bloem-Proprietary"
-        },
-        "checksum": "51bb33792717ef5e3646df5dd4b9df4831eb0cfdb45d5fe918b63af168fd6d6d"
+          "license_spdx": "AGPL-3.0-only"
+        }
       },
       "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-bookwarehouse-v0.1.6/checksums.txt",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-bookwarehouse-v0.1.7/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-bookwarehouse-v0.1.6/plugin-darwin-arm64",
-          "checksum": "db92b8ae9ebc0e3f679ed4f71e94981f4a4eb5902595f712835df016d02ae7b1"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-bookwarehouse-v0.1.7/plugin-darwin-arm64",
+          "checksum": "cadc7a5f365aa06b63733ae07fc3a87f56a93351f2d62bf31721fdafe7bce062"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-bookwarehouse-v0.1.6/plugin-linux-amd64",
-          "checksum": "51bb33792717ef5e3646df5dd4b9df4831eb0cfdb45d5fe918b63af168fd6d6d"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-bookwarehouse-v0.1.7/plugin-linux-amd64",
+          "checksum": "2b74ead896c06ee67f192eef8140649d810bf4285624ae39881a2b1bb32b33aa"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-bookwarehouse-v0.1.6/plugin-linux-arm64",
-          "checksum": "736ea44d2798233f03e9808869f7701d6f88f78a012b8a4ea1390f28affb1b80"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-bookwarehouse-v0.1.7/plugin-linux-arm64",
+          "checksum": "5fbbd32c1a9abfd5ec46d8b24a41d46b76b0833f071eebfd9f05c9caac7413c2"
         }
       }
     },
@@ -1386,8 +1428,8 @@
     {
       "manifest": {
         "plugin_id": "bloem.watchprovider.trakt",
-        "version": "0.3.4",
-        "checksum": "6d784699194a27be44a23414668138cef72e5fc92264bf3e64a97ddbe42863af",
+        "version": "0.3.5",
+        "checksum": "93e32b5379a5240a2580f90656aeb2baa570ee529b2958549b81ca15a7fa7f4f",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -1485,19 +1527,19 @@
         }
       },
       "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.4/checksums.txt",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.5/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.4/plugin-darwin-arm64",
-          "checksum": "1649d650f7b6ca5d61fd9bb38128894db8195c35543e7c9a4df956895df0f8db"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.5/plugin-darwin-arm64",
+          "checksum": "103953675500d12db5e8fcc565bb4276703f3d2f6bd00cfbfd5c12cfeca13b98"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.4/plugin-linux-amd64",
-          "checksum": "6d784699194a27be44a23414668138cef72e5fc92264bf3e64a97ddbe42863af"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.5/plugin-linux-amd64",
+          "checksum": "93e32b5379a5240a2580f90656aeb2baa570ee529b2958549b81ca15a7fa7f4f"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.4/plugin-linux-arm64",
-          "checksum": "4dd3709fce09fb71801631000e5dbe2e0d5c9a685bc4301437e32cf15e01ec5d"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/trakt-v0.3.5/plugin-linux-arm64",
+          "checksum": "73e22200952761d3019017ab4a17e8b7c11e1592dd8aff7948422b44995f6dc4"
         }
       }
     }

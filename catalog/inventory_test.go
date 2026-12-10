@@ -30,14 +30,14 @@ func TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites(t *testing.
 		t.Fatal("expected nine custom inventory entries with schema version 1")
 	}
 	expected := map[string]struct{ repo, version, sdk, mode, status string }{
-		"bloem.storage.bookwarehouse":  {"bloem-plugin-bookwarehouse", "0.5.2", "0.29.3", "native", "requires_native_approval"},
-		"bloem.storage.s3":             {"bloem-storage-s3", "0.4.6", "0.27.0", "native", "requires_native_approval"},
-		"bloem.storage.infinidysk":     {"bloem-storage-infinidysk", "0.1.7", "0.29.3", "native", "requires_native_approval"},
-		"bloem.requests.bookwarehouse": {"bloem-plugin-requests-bookwarehouse", "0.1.6", "0.26.0", "ordinary", "requires_connection_and_policy"},
-		"bloem.requests.audiobooks":    {"bloem-plugin-requests-audiobooks", "0.1.5", "0.26.0", "ordinary", "requires_connection_and_download_client"},
-		"bloem.pastime":                {"bloem-plugin-pastime", "0.5.1", "0.28.0", "ordinary", "requires_connection_and_policy"},
-		"bloem.watchprovider.trakt":    {"bloem-plugin-watchprovider-trakt", "0.3.4", "0.29.0", "ordinary", "requires_trakt_app"},
-		"bloem.requests.arr":           {"bloem-plugin-requests-arr", "0.2.1", "0.29.1", "ordinary", "requires_connection"},
+		"bloem.storage.bookwarehouse":  {"bloem-plugin-bookwarehouse", "0.5.3", "0.30.1", "native", "requires_native_approval"},
+		"bloem.storage.s3":             {"bloem-storage-s3", "0.4.7", "0.30.1", "native", "requires_native_approval"},
+		"bloem.storage.infinidysk":     {"bloem-storage-infinidysk", "0.1.8", "0.30.1", "native", "requires_native_approval"},
+		"bloem.requests.bookwarehouse": {"bloem-plugin-requests-bookwarehouse", "0.1.7", "0.30.1", "ordinary", "requires_connection_and_policy"},
+		"bloem.requests.audiobooks":    {"bloem-plugin-requests-audiobooks", "0.1.6", "0.30.1", "ordinary", "requires_connection_and_download_client"},
+		"bloem.pastime":                {"bloem-plugin-pastime", "0.5.2", "0.30.1", "ordinary", "requires_connection_and_policy"},
+		"bloem.watchprovider.trakt":    {"bloem-plugin-watchprovider-trakt", "0.3.5", "0.30.1", "ordinary", "requires_trakt_app"},
+		"bloem.requests.arr":           {"bloem-plugin-requests-arr", "0.2.2", "0.30.1", "ordinary", "requires_connection"},
 		"bloem.requests.switchyard":    {"bloem-plugin-requests-switchyard", "0.1.1", "0.30.0", "ordinary", "requires_connection"},
 	}
 	for _, p := range inventory.Plugins {
