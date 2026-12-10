@@ -74,7 +74,7 @@
       "plugin_id": "bloem.storage.s3",
       "display_name": "S3 storage",
       "repository_url": "https://github.com/Bloem-Studios/bloem-storage-s3",
-      "source_version": "0.4.5",
+      "source_version": "0.4.6",
       "sdk_version": "0.27.0",
       "installation_mode": "native",
       "status": "requires_native_approval",
@@ -87,16 +87,16 @@
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "release_archive",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.5",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/s3-v0.4.5/checksums.txt",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/s3-v0.4.6",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/s3-v0.4.6/checksums.txt",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/s3-v0.4.5/plugin-linux-amd64",
-          "checksum": "899e151d45e6b2605a81d594097ed6c1a1cce0ca0a359929ca71a61cca9713a5"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/s3-v0.4.6/plugin-linux-amd64",
+          "checksum": "8b4f1c12004578189b8a71103f57ba062b0f628628cd9e74403f33a09bcc0385"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/s3-v0.4.5/plugin-linux-arm64",
-          "checksum": "da88b52761a152f8d89a55ad678e91d8cb6a9fe21c9b2e95dc97dc47d2dcc7d2"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/s3-v0.4.6/plugin-linux-arm64",
+          "checksum": "14690efa2f7916a57892bfe10000f818b8fbb1c95ee4f9894287d7d9972eb043"
         }
       }
     },
