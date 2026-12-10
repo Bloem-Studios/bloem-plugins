@@ -34,7 +34,7 @@ func TestCustomCatalogDoesNotDuplicateSiloOrAdvertiseUnreadyNativePlugins(t *tes
 	if err := json.Unmarshal(data, &index); err != nil {
 		t.Fatal(err)
 	}
-	if len(index.Plugins) != 5 || index.Plugins[0].Manifest.GetPluginId() != "bloem.pastime" || index.Plugins[1].Manifest.GetPluginId() != "bloem.requests.arr" || index.Plugins[2].Manifest.GetPluginId() != "bloem.requests.audiobooks" || index.Plugins[3].Manifest.GetPluginId() != "bloem.requests.bookwarehouse" || index.Plugins[4].Manifest.GetPluginId() != "bloem.watchprovider.trakt" {
-		t.Fatalf("generic catalog must advertise only the supported Pastime, Sonarr & Radarr request, audiobook request, Bookwarehouse request and Trakt plugins; native storage remains outside the ordinary installer")
+	if len(index.Plugins) != 6 || index.Plugins[0].Manifest.GetPluginId() != "bloem.pastime" || index.Plugins[1].Manifest.GetPluginId() != "bloem.requests.arr" || index.Plugins[2].Manifest.GetPluginId() != "bloem.requests.audiobooks" || index.Plugins[3].Manifest.GetPluginId() != "bloem.requests.bookwarehouse" || index.Plugins[4].Manifest.GetPluginId() != "bloem.requests.switchyard" || index.Plugins[5].Manifest.GetPluginId() != "bloem.watchprovider.trakt" {
+		t.Fatalf("generic catalog must advertise only the supported Pastime, Sonarr & Radarr request, audiobook request, Bookwarehouse request, Switchyard and Trakt plugins; native storage remains outside the ordinary installer")
 	}
 }

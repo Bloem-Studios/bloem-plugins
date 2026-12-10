@@ -1,7 +1,7 @@
 # How the Bloem plugin catalog works
 
 This page walks through what the catalog publishes, where a Bloem server gets each
-kind of plugin, how to install each of the eight plugins, and what a release
+kind of plugin, how to install each of the nine plugins, and what a release
 contains. Two more pages go into detail:
 [how to install Bookwarehouse](docs/bookwarehouse-installation.md) and
 [how to use the plugin catalogs](docs/user-guide.md). Maintainers read
@@ -21,20 +21,21 @@ This repository is Bloem Studios' plugin catalog. It publishes three things:
   that was published.
 - **The feed**, [`manifest.json`](manifest.json). A server's plugin catalog reads it
   to offer the **ordinary plugins**, which install like any Silo plugin.
-- **The inventory**, [`plugins.json`](plugins.json). It lists all eight releases with
+- **The inventory**, [`plugins.json`](plugins.json). It lists all nine releases with
   their download links, checksums and requirements. Bloem Server reads it to offer
   the three **native storage providers**: plugins that let a library read files from
   a book service, an S3 bucket or an Infinidysk server instead of a folder on the server.
 
-All eight plugin releases listed here are open source under the GNU AGPL v3,
-and every release carries its source archive and licence text. Bloem's six own
+All nine plugin releases listed here are open source under the GNU AGPL v3,
+and every release carries its source archive and licence text. Bloem's seven own
 plugins live in [Pastime](https://github.com/Bloem-Studios/bloem-plugin-pastime)
 (for the [Pastime service](https://github.com/Bloem-Studios/pastime)),
 [Bookwarehouse](https://github.com/Bloem-Studios/bloem-plugin-bookwarehouse),
 [S3 storage](https://github.com/Bloem-Studios/bloem-storage-s3),
 [Infinidysk storage](https://github.com/Bloem-Studios/bloem-storage-infinidysk),
 [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugin-requests-bookwarehouse) and
-[Audiobook requests](https://github.com/Bloem-Studios/bloem-plugin-requests-audiobooks).
+[Audiobook requests](https://github.com/Bloem-Studios/bloem-plugin-requests-audiobooks) and
+[Switchyard](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-switchyard-v0.1.0).
 They are offered without support. This repository publishes the programs,
 their descriptions and their release source archives; GitHub's source archives
 of this repository contain only catalog metadata.
@@ -53,7 +54,7 @@ whose README walks through setup; the Sonarr & Radarr Requests repository is pri
 flowchart LR
     silo["Silo maintained catalog<br/>metadata, autoscan, skip markers,<br/>sign-in, watch sync"]
     community["Approved community catalog<br/>Arr and Seerr requests and more,<br/>only when switched on"]
-    feed["This catalog's feed<br/>Pastime, Sonarr & Radarr requests,<br/>ebook and audiobook requests, Trakt"]
+    feed["This catalog's feed<br/>Pastime, Sonarr & Radarr requests,<br/>Switchyard, ebook and audiobook requests, Trakt"]
     inventory["This catalog's inventory<br/>Bookwarehouse, S3, Infinidysk"]
     catalogtab["Plugins page, Catalog tab"]
     storagetab["Plugins page, Storage tab:<br/>Add source"]
@@ -84,7 +85,7 @@ flowchart LR
   installed keeps it; see
   [how to use the plugin catalogs](docs/user-guide.md).
 
-## The eight plugins
+## The nine plugins
 
 | Plugin | What it does | How it is installed | Runs on |
 | --- | --- | --- | --- |
@@ -95,6 +96,7 @@ flowchart LR
 | [Bookwarehouse ebook requests 0.1.6](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | Sends approved ebook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Audiobook requests 0.1.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.5) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
 | [Sonarr & Radarr Requests 0.2.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1) | Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
+| [Switchyard 0.1.0](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-switchyard-v0.1.0) | Routes each tier (HD, 4K) of an approved movie or series request to the Radarr or Sonarr server named by the first matching rule, with rules on any TMDB field, and reports its downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Trakt 0.3.4](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.4) | Syncs each connected profile's watch history, resume points, favourites, watchlist, ratings and dropped shows with its Trakt account, both ways, and scrobbles live playback. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 
 ## Installing the plugins
@@ -111,7 +113,7 @@ The ordinary plugins appear once a server knows this catalog's feed:
    https://raw.githubusercontent.com/Bloem-Studios/bloem-plugins/main/manifest.json
    ```
 
-4. Choose **Add**. Pastime, Sonarr & Radarr Requests, Bookwarehouse ebook requests,
+4. Choose **Add**. Pastime, Sonarr & Radarr Requests, Switchyard, Bookwarehouse ebook requests,
    Audiobook requests and Trakt now appear in the catalog, ready to install.
 
 The three storage plugins skip this step: Bloem Server reads the inventory from a
@@ -212,6 +214,24 @@ alone. Behind a proxy that merges several Radarr or Sonarr servers, those IDs re
 from server to server, and a request could be marked done on another server's title
 with nothing downloaded.
 
+### Switchyard
+
+1. Install **Switchyard** from the Catalog tab.
+2. In the plugin's settings, add a TMDB API key (a v3 key or a v4 read access token)
+   and the routing rules, written in YAML. Without a TMDB key, rules can only match
+   fields of the request itself.
+3. Open **Settings → Requests** and add each Radarr and Sonarr server as a request
+   server of this plugin. Give each the name the rules use in `apply`, its root
+   folder and quality profile, and turn on **Handles 4K** for 4K servers. Leave the
+   server's own request routes for movies and series empty, so every connection is
+   handed to Switchyard.
+
+Do not add the same servers through Sonarr & Radarr Requests as well. Switchyard
+sends each tier (HD, 4K) of an approved movie or series request to the server named
+by the first rule that matches. Its rules follow
+[Redirecterr](https://github.com/varthe/Redirecterr) (MIT, by Patryk Kaczmarek), and
+its `NOTICE` carries Redirecterr's licence.
+
 ### Trakt
 
 1. Install **Trakt** from the Catalog tab.
@@ -289,6 +309,7 @@ flowchart TD
 | Bookwarehouse ebook requests 0.1.6 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Audiobook requests 0.1.5 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Sonarr & Radarr Requests 0.2.1 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
+| Switchyard 0.1.0 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
 | Trakt 0.3.4 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
 
 The **build record** names the source revision a release was built from, and every
@@ -353,6 +374,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.6) | 0.1.6 | Plugin catalog; connection, organization policy and native ebook library binding required |
 | [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.5) | 0.1.5 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
 | [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.1) | 0.2.1 | Plugin catalog; one Radarr or Sonarr server connection per server required |
+| [Switchyard](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-switchyard-v0.1.0) | 0.1.0 | Plugin catalog; a TMDB API key (for rules on TMDB fields) and one Radarr or Sonarr request server per routing target required |
 | [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.4) | 0.3.4 | Plugin catalog; a Trakt API app's client ID (and secret, if Trakt issued one), and one device-code sign-in per profile, required |
 
 S3 and Audiobook requests support Linux amd64 and arm64; the other releases also
@@ -361,8 +383,8 @@ include macOS arm64. Each release has `plugin-<os>-<arch>` executables,
 text), `build.json` (`repository`, `revision`, `version` and the linux/amd64
 `binary_sha256`), `manifest.json` (the linux/amd64 executable's own manifest, whose
 `checksum` is the linux/amd64 digest), and its source archive
-`<repo>-<version>-source.tar.gz` at the revision `build.json` names. The Trakt and
-Sonarr & Radarr Requests releases also carry `NOTICE`.
+`<repo>-<version>-source.tar.gz` at the revision `build.json` names. The Trakt,
+Sonarr & Radarr Requests and Switchyard releases also carry `NOTICE`.
 
 Every executable prints its manifest with `plugin-<os>-<arch> manifest`. Audiobook
 requests 0.1.5 also reports its source commit with `plugin-<os>-<arch> version`
@@ -375,18 +397,18 @@ only in `build.json`.
 `{"plugins": [...]}`, whose entries each hold `manifest` (the plugin manifest in
 protobuf JSON), `repo_url`, `checksums_url` and `binaries`, a map from `"<os>/<arch>"`
 to `{url, checksum}`. It lists exactly `bloem.pastime`, `bloem.requests.arr`,
-`bloem.requests.audiobooks`, `bloem.requests.bookwarehouse` and
-`bloem.watchprovider.trakt`, sorted by plugin ID. Native Bookwarehouse, S3 and Infinidysk
+`bloem.requests.audiobooks`, `bloem.requests.bookwarehouse`,
+`bloem.requests.switchyard` and `bloem.watchprovider.trakt`, sorted by plugin ID. Native Bookwarehouse, S3 and Infinidysk
 storage have no ordinary plugin capabilities (their manifests declare none)
 and must use the native StorageProvider installation path; none of them are inserted into
-the ordinary manifest with fabricated capabilities. All five feed entries
+the ordinary manifest with fabricated capabilities. All six feed entries
 carry the linux/amd64 digest in `manifest.checksum`, alongside per-platform
 checksums in `binaries`.
 
-[`plugins.json`](plugins.json) (`schema_version` 1) lists all eight releases. Each
+[`plugins.json`](plugins.json) (`schema_version` 1) lists all nine releases. Each
 entry has `plugin_id`, `display_name`, `repository_url`, `source_version`, `sdk_version`,
 `installation_mode`, `status`, `summary`, `requirements`, `license_spdx` (`AGPL-3.0-only`
-for all eight releases listed here), `source_visibility` (`public` or `release_archive`
+for all nine releases listed here), `source_visibility` (`public` or `release_archive`
 for releases carrying their source archive), `release_url`, `checksums_url` and `binaries`.
 
 | `plugin_id` | `source_version` | `sdk_version` | `installation_mode` | `status` |
@@ -398,6 +420,7 @@ for releases carrying their source archive), `release_url`, `checksums_url` and 
 | `bloem.requests.bookwarehouse` | 0.1.6 | 0.26.0 | `ordinary` | `requires_connection_and_policy` |
 | `bloem.requests.audiobooks` | 0.1.5 | 0.26.0 | `ordinary` | `requires_connection_and_download_client` |
 | `bloem.requests.arr` | 0.2.1 | 0.29.1 | `ordinary` | `requires_connection` |
+| `bloem.requests.switchyard` | 0.1.0 | 0.29.3 | `ordinary` | `requires_connection` |
 | `bloem.watchprovider.trakt` | 0.3.4 | 0.29.0 | `ordinary` | `requires_trakt_app` |
 
 Its `requirements` strings are the published prerequisites, and they match current
@@ -478,6 +501,17 @@ request without that external ID still reads by the Radarr or Sonarr ID. A reque
 server moves between the two plugins by its `installation_id`; Bloem Server records
 the plugin in `request_integrations.plugin_id`.
 
+**Switchyard** (`bloem.requests.switchyard`, capability `request_router.v1`, ID
+`switchyard`, media types movie and series). Written by Bloem Studios; its rules
+follow Redirecterr (MIT, by Patryk Kaczmarek), whose licence its `NOTICE` carries.
+It needs a TMDB API key (v3 key or v4 read access token) in its settings for rules on
+TMDB fields, the routing rules in YAML, and one request server of this plugin for each
+Radarr or Sonarr server a rule can name, with its root folder, quality profile and, for
+a 4K server, **Handles 4K**. Each tier (HD, 4K) of an approved request goes to the
+server named by the first matching rule. The server's own movie and series request
+routes stay empty so that every connection reaches Switchyard. The same servers
+are not added through Sonarr & Radarr Requests as well.
+
 **Bookwarehouse ebook requests** (`bloem.requests.bookwarehouse`, capability
 `request_router.v1`, ID `bookwarehouse`, media type `book`). Config `connection`:
 `allow_http` (default `false`), `allow_pdf` (default `false`) and
@@ -539,7 +573,7 @@ for standalone video libraries and for native fallback roots.
 ### Development
 
 The catalog code (`catalog/`, `cmd/update-catalog/`) is Apache-2.0 ([LICENSE](LICENSE),
-provenance in [NOTICE](NOTICE)). All eight plugin releases listed here are under the
+provenance in [NOTICE](NOTICE)). All nine plugin releases listed here are under the
 GNU AGPL v3, each carrying its `LICENSE` and source archive.
 Third-party components retain their own licenses.
 
@@ -554,9 +588,9 @@ GOWORK=off go build ./...
 
 CI (`.github/workflows/ci.yml`) runs the same three commands. The tests pin the
 catalog's contents: `TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites`
-(the eight `plugins.json` entries, their source repositories, versions, SDK versions,
+(the nine `plugins.json` entries, their source repositories, versions, SDK versions,
 modes and statuses), `TestCustomCatalogDoesNotDuplicateSiloOrAdvertiseUnreadyNativePlugins`
-(exactly the five ordinary plugins in `manifest.json`) and
+(exactly the six ordinary plugins in `manifest.json`) and
 `TestModuleUsesBloemIdentityAndTaggedSDK`. A new release changes the matching test
 with the data.
 

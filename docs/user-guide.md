@@ -24,7 +24,7 @@ flowchart TD
     arr -->|yes| ac
     arr -->|no| storage
     storage -->|yes| st
-    storage -->|"no: Pastime, Trakt, Arr,<br/>ebook or audiobook requests"| feed
+    storage -->|"no: Pastime, Trakt, Arr, Switchyard,<br/>ebook or audiobook requests"| feed
 ```
 
 - **Silo maintained.** Silo's own catalog. Every Bloem server lists it, and it is
@@ -37,7 +37,7 @@ flowchart TD
   upstream Arr request plugins there (Bloem also ships its own `bloem.requests.arr`
   build in Bloem's feed for proxied Radarr/Sonarr setups).
 - **Bloem's catalog.** This repository, for Bloem Studios' own plugins. Its
-  **feed** lists Pastime, Sonarr & Radarr Requests, Bookwarehouse ebook requests,
+  **feed** lists Pastime, Sonarr & Radarr Requests, Switchyard, Bookwarehouse ebook requests,
   Audiobook requests and Trakt once
   an administrator adds it as a repository. Its **inventory** lists every release,
   and Bloem Server reads it by itself to offer Bookwarehouse, S3 and Infinidysk storage under
@@ -124,8 +124,8 @@ and key in its settings, sends a test request, and only then removes the old cop
   plugin, its configuration, its database repository association or its binary.
   Verify those separately during an actual server rollout.
 - The feed `manifest.json` lists Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1,
-  Audiobook requests 0.1.5, Bookwarehouse ebook requests 0.1.6 and Trakt 0.3.4. The
-  inventory `plugins.json` includes all eight
+  Switchyard 0.1.0, Audiobook requests 0.1.5, Bookwarehouse ebook requests 0.1.6 and Trakt 0.3.4. The
+  inventory `plugins.json` includes all nine
   custom plugins, their public binary download URLs, checksums and prerequisites.
   It is not an ordinary installer feed, but Bloem Server reads it directly for the
   three native storage providers (`internal/plugins/bloem_storage_catalog.go`).

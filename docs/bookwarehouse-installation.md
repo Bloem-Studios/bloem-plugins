@@ -204,7 +204,7 @@ persistence and no published port.
 
 ### Related pages
 
-- [How the Bloem plugin catalog works](../README.md): the eight plugins and the
+- [How the Bloem plugin catalog works](../README.md): the nine plugins and the
   inventory.
 - Bloem Server:
   [storage sources](https://github.com/Bloem-Studios/bloem-server/blob/main/docs/architecture/bloem-storage-sources.md)

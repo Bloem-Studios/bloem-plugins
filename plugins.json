@@ -230,6 +230,39 @@
       }
     },
     {
+      "plugin_id": "bloem.requests.switchyard",
+      "display_name": "Switchyard",
+      "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-switchyard",
+      "source_version": "0.1.0",
+      "sdk_version": "0.29.3",
+      "installation_mode": "ordinary",
+      "status": "requires_connection",
+      "summary": "Routes each tier of an approved movie or series request to the Radarr or Sonarr server named by the first matching rule, with rules on any TMDB field, and reports its downloads.",
+      "requirements": [
+        "A Radarr or Sonarr connection for each server, with its address, API key, the name the rules use, root folder and quality profile, under Settings \u2192 Requests.",
+        "A TMDB API key and the routing rules in the plugin's settings. Without a key, rules can only match request fields.",
+        "No request routes of the server's own for movies and series, so every connection is handed to this plugin. Its rules follow Redirecterr (MIT); see NOTICE."
+      ],
+      "license_spdx": "AGPL-3.0-only",
+      "source_visibility": "release_archive",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-switchyard-v0.1.0",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/checksums.txt",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-darwin-arm64",
+          "checksum": "70172b5294c1b9d0794fac89bee2297e5693546f989c94446e1b2674b852ae04"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-linux-amd64",
+          "checksum": "acc6b6d870b69291ce592293d0e01f043837643d4c814e3bedb87c5911f83565"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-linux-arm64",
+          "checksum": "955ccf83a9511cf3215aa481e9ecfa4f5bc684ef4ae657cf783c5bccda6bf731"
+        }
+      }
+    },
+    {
       "plugin_id": "bloem.watchprovider.trakt",
       "display_name": "Trakt",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt",

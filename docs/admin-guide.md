@@ -23,7 +23,7 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   version, installation mode, status and prerequisites. `manifest.json` is the
   **feed** for ordinary plugins. Keep them separate.
 
-Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1, Bookwarehouse ebook requests 0.1.6,
+Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1, Switchyard 0.1.0, Bookwarehouse ebook requests 0.1.6,
 Audiobook requests 0.1.5 and Trakt 0.3.4 are in the feed. Bookwarehouse 0.5.2, S3 storage 0.4.6 and Infinidysk storage 0.1.7 are only in the inventory:
 they use Bloem Server's separate native storage path.
 
@@ -133,7 +133,7 @@ lowercase SHA-256 checksums and tag prefixes `bookwarehouse-v`, `s3-v` and `infi
 release must carry `manifest.json` naming the same plugin ID and version (see
 [how Bloem Server reads the inventory](../README.md#how-bloem-server-reads-the-inventory)).
 `TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites` pins
-`schema_version` 1, exactly eight entries and, for each, its source repository under
+`schema_version` 1, exactly nine entries and, for each, its source repository under
 `https://github.com/Bloem-Studios/`, source version, SDK version, installation mode,
 status and a nonempty requirements list.
 
@@ -145,8 +145,8 @@ and Infinidysk need that pin for catalog releases too. Pastime 0.5.1 is an ordin
 and no Bloem host extension. Publishing binaries is not production activation.
 
 `manifest.json` must list exactly `bloem.pastime`, `bloem.requests.arr`,
-`bloem.requests.audiobooks`, `bloem.requests.bookwarehouse` and
-`bloem.watchprovider.trakt`, in that order
+`bloem.requests.audiobooks`, `bloem.requests.bookwarehouse`,
+`bloem.requests.switchyard` and `bloem.watchprovider.trakt`, in that order
 (`TestCustomCatalogDoesNotDuplicateSiloOrAdvertiseUnreadyNativePlugins`); native
 storage stays outside the ordinary installer. `TestModuleUsesBloemIdentityAndTaggedSDK`
 requires module `github.com/Bloem-Studios/bloem-plugins`, SDK

@@ -1151,6 +1151,240 @@
     },
     {
       "manifest": {
+        "plugin_id": "bloem.requests.switchyard",
+        "version": "0.1.0",
+        "checksum": "acc6b6d870b69291ce592293d0e01f043837643d4c814e3bedb87c5911f83565",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          },
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "request_router.v1",
+            "id": "switchyard",
+            "display_name": "Switchyard (Radarr / Sonarr)",
+            "description": "Routes movie and series requests to Radarr and Sonarr servers by rules.",
+            "config_schema": [
+              {
+                "key": "connection",
+                "title": "Server",
+                "json_schema": "{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":64},\"service\":{\"type\":\"string\",\"enum\":[\"radarr\",\"sonarr\"]},\"root_folder\":{\"type\":\"string\"},\"quality_profile_id\":{\"type\":\"integer\"},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"supports_4k\":{\"type\":\"boolean\"},\"search_on_add\":{\"type\":\"boolean\"},\"minimum_availability\":{\"type\":\"string\",\"enum\":[\"announced\",\"inCinemas\",\"released\"]},\"series_type\":{\"type\":\"string\",\"enum\":[\"auto\",\"standard\",\"daily\",\"anime\"]},\"season_folder\":{\"type\":\"boolean\"}}}",
+                "admin_form": {
+                  "fields": [
+                    {
+                      "key": "name",
+                      "label": "Name in rules",
+                      "description": "Filters send requests here by naming this in apply.",
+                      "control": 1,
+                      "placeholder": "sonarr-anime",
+                      "required": true
+                    },
+                    {
+                      "key": "service",
+                      "label": "Service",
+                      "control": 6,
+                      "required": true,
+                      "options": [
+                        {
+                          "value": "radarr",
+                          "label": "Radarr (movies)"
+                        },
+                        {
+                          "value": "sonarr",
+                          "label": "Sonarr (series)"
+                        }
+                      ]
+                    },
+                    {
+                      "key": "root_folder",
+                      "label": "Root folder",
+                      "control": 6,
+                      "required": true,
+                      "dynamic_options": true
+                    },
+                    {
+                      "key": "quality_profile_id",
+                      "label": "Quality profile",
+                      "control": 6,
+                      "required": true,
+                      "dynamic_options": true
+                    },
+                    {
+                      "key": "tags",
+                      "label": "Tags",
+                      "control": 7,
+                      "dynamic_options": true
+                    },
+                    {
+                      "key": "supports_4k",
+                      "label": "Handles 4K",
+                      "description": "4K copies go only to servers with this on; HD copies only to servers with it off.",
+                      "control": 5
+                    },
+                    {
+                      "key": "search_on_add",
+                      "label": "Search on add",
+                      "control": 5,
+                      "default_value": true
+                    },
+                    {
+                      "key": "minimum_availability",
+                      "label": "Minimum availability",
+                      "control": 6,
+                      "default_value": "released",
+                      "options": [
+                        {
+                          "value": "announced",
+                          "label": "Announced"
+                        },
+                        {
+                          "value": "inCinemas",
+                          "label": "In cinemas"
+                        },
+                        {
+                          "value": "released",
+                          "label": "Released"
+                        }
+                      ],
+                      "show_when": [
+                        {
+                          "field": "service",
+                          "equals": [
+                            "radarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "series_type",
+                      "label": "Series type",
+                      "control": 6,
+                      "default_value": "auto",
+                      "options": [
+                        {
+                          "value": "auto",
+                          "label": "Anime when the server flags it, else standard"
+                        },
+                        {
+                          "value": "standard",
+                          "label": "Standard"
+                        },
+                        {
+                          "value": "daily",
+                          "label": "Daily"
+                        },
+                        {
+                          "value": "anime",
+                          "label": "Anime"
+                        }
+                      ],
+                      "show_when": [
+                        {
+                          "field": "service",
+                          "equals": [
+                            "sonarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "season_folder",
+                      "label": "Season folders",
+                      "control": 5,
+                      "default_value": true,
+                      "show_when": [
+                        {
+                          "field": "service",
+                          "equals": [
+                            "sonarr"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "request_router": {
+              "supports_seasons": true,
+              "reports_download_progress": true
+            }
+          }
+        ],
+        "global_config_schema": [
+          {
+            "key": "settings",
+            "title": "Routing",
+            "json_schema": "{\"type\":\"object\",\"properties\":{\"tmdb_api_key\":{\"type\":\"string\",\"writeOnly\":true},\"rules\":{\"type\":\"string\"}}}",
+            "admin_form": {
+              "fields": [
+                {
+                  "key": "tmdb_api_key",
+                  "label": "TMDB API key",
+                  "description": "A TMDB v3 API key or v4 read access token. Without one, filters can only match request fields.",
+                  "control": 3,
+                  "secret": true
+                },
+                {
+                  "key": "rules",
+                  "label": "Routing rules (YAML)",
+                  "description": "YAML list of filters, checked top to bottom for each tier (HD, 4K). The first filter that matches and names a server for that tier wins. Conditions name TMDB fields (camelCase or snake_case) and use require, include and exclude.",
+                  "control": 2,
+                  "placeholder": "filters:\n  - media_type: tv\n    conditions:\n      original_language: ja\n      genres: animation\n    apply: sonarr-anime\n  - media_type: tv\n    apply: [sonarr, sonarr-4k]\n  - media_type: movie\n    apply: [radarr, radarr-4k]",
+                  "multiline": true,
+                  "rows": 24
+                }
+              ]
+            }
+          }
+        ],
+        "metadata": {
+          "source_revision": "4be2244dd47eac76f05d616dcf739dec1d588fda"
+        },
+        "presentation": {
+          "display_name": "Switchyard",
+          "summary": "Route movie and series requests to Radarr and Sonarr servers with rules on any TMDB field.",
+          "description_markdown": "Sends each tier (HD, 4K) of an approved movie or series request to the Radarr or Sonarr server named by the first matching rule. Rules can match any TMDB detail (genres, original language, keywords, content ratings, runtime, networks, scores and more) and request fields (requester, anime flag, number of seasons), with require, include and exclude. Switchyard adds the title itself, monitors and searches only the requested episodes, and reports download progress.\n\nIts rules follow Redirecterr (https://github.com/varthe/Redirecterr) by Patryk Kaczmarek.",
+          "setup_markdown": "1. Under the plugin's settings, add a TMDB API key and your routing rules.\n2. Add each Radarr and Sonarr server as a request server of this plugin. Give each the name your rules use in `apply`, pick its root folder and quality profile, and turn on *Handles 4K* for 4K servers.\n3. Leave the server's own request routes for movies and series empty, so every server is handed to Switchyard.",
+          "homepage_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-switchyard",
+          "source_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-switchyard",
+          "support_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-switchyard/issues",
+          "changelog_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-switchyard/releases",
+          "publisher_name": "Bloem Studios",
+          "publisher_url": "https://github.com/Bloem-Studios",
+          "license_spdx": "AGPL-3.0-only"
+        }
+      },
+      "repo_url": "https://github.com/Bloem-Studios/bloem-plugins",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/checksums.txt",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-darwin-arm64",
+          "checksum": "70172b5294c1b9d0794fac89bee2297e5693546f989c94446e1b2674b852ae04"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-linux-amd64",
+          "checksum": "acc6b6d870b69291ce592293d0e01f043837643d4c814e3bedb87c5911f83565"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-linux-arm64",
+          "checksum": "955ccf83a9511cf3215aa481e9ecfa4f5bc684ef4ae657cf783c5bccda6bf731"
+        }
+      }
+    },
+    {
+      "manifest": {
         "plugin_id": "bloem.watchprovider.trakt",
         "version": "0.3.4",
         "checksum": "6d784699194a27be44a23414668138cef72e5fc92264bf3e64a97ddbe42863af",
