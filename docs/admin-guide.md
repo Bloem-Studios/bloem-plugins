@@ -23,7 +23,7 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   version, installation mode, status and prerequisites. `manifest.json` is the
   **feed** for ordinary plugins. Keep them separate.
 
-Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1, Switchyard 0.1.0, Bookwarehouse ebook requests 0.1.6,
+Pastime 0.5.1, Sonarr & Radarr Requests 0.2.1, Switchyard 0.1.1, Bookwarehouse ebook requests 0.1.6,
 Audiobook requests 0.1.5 and Trakt 0.3.4 are in the feed. Bookwarehouse 0.5.2, S3 storage 0.4.6 and Infinidysk storage 0.1.7 are only in the inventory:
 they use Bloem Server's separate native storage path.
 

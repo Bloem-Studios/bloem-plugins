@@ -233,8 +233,8 @@
       "plugin_id": "bloem.requests.switchyard",
       "display_name": "Switchyard",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-switchyard",
-      "source_version": "0.1.0",
-      "sdk_version": "0.29.3",
+      "source_version": "0.1.1",
+      "sdk_version": "0.30.0",
       "installation_mode": "ordinary",
       "status": "requires_connection",
       "summary": "Routes each tier of an approved movie or series request to the Radarr or Sonarr server named by the first matching rule, with rules on any TMDB field, and reports its downloads.",
@@ -245,20 +245,20 @@
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "release_archive",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-switchyard-v0.1.0",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/checksums.txt",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-switchyard-v0.1.1",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.1/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-darwin-arm64",
-          "checksum": "70172b5294c1b9d0794fac89bee2297e5693546f989c94446e1b2674b852ae04"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.1/plugin-darwin-arm64",
+          "checksum": "ea06cb698f4651e0fe6259a8f1f379b1d7f5ac8f5ea019700a75e698625ddd82"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-linux-amd64",
-          "checksum": "acc6b6d870b69291ce592293d0e01f043837643d4c814e3bedb87c5911f83565"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.1/plugin-linux-amd64",
+          "checksum": "c333d192a9548464b869eb6920ebb321475b2560838198f2c48ddf9baf076f81"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.0/plugin-linux-arm64",
-          "checksum": "955ccf83a9511cf3215aa481e9ecfa4f5bc684ef4ae657cf783c5bccda6bf731"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-switchyard-v0.1.1/plugin-linux-arm64",
+          "checksum": "6ac5c3a271774d2d6a53dcad703f30eea97180c2b9ae51c1bb848e1dc4adbde3"
         }
       }
     },
