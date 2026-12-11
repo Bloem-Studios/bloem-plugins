@@ -24,7 +24,7 @@ offers to a server is on [how the Bloem plugin catalog works](../README.md).
   **feed** for ordinary plugins. Keep them separate.
 
 Pastime 0.5.2, Sonarr & Radarr Requests 0.2.2, Switchyard 0.1.1, Bookwarehouse ebook requests 0.1.7,
-Audiobook requests 0.1.6 and Trakt 0.3.5 are in the feed. Bookwarehouse 0.5.3, S3 storage 0.4.7 and Infinidysk storage 0.1.8 are only in the inventory:
+Audiobook requests 0.1.6 and Trakt 0.3.5 are in the feed. Bookwarehouse 0.5.4, S3 storage 0.4.7 and Infinidysk storage 0.1.8 are only in the inventory:
 they use Bloem Server's separate native storage path.
 
 ## Listing a new release

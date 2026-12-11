@@ -49,7 +49,7 @@ Use this when the server should run a Bookwarehouse program that an operator
 downloaded and reviewed, instead of the one the catalog offers.
 
 1. Download the program for your server from the
-   [0.5.3 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.3),
+   [0.5.4 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.4),
    with `checksums.txt`, the licence and the source archive.
 2. Check its SHA-256 fingerprint against `checksums.txt` before you make it
    runnable.

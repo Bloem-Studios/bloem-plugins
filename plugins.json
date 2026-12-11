@@ -38,7 +38,7 @@
       "plugin_id": "bloem.storage.bookwarehouse",
       "display_name": "Bookwarehouse",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-bookwarehouse",
-      "source_version": "0.5.3",
+      "source_version": "0.5.4",
       "sdk_version": "0.30.1",
       "installation_mode": "native",
       "status": "requires_native_approval",
@@ -53,20 +53,20 @@
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "release_archive",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.3",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.3/checksums.txt",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.4",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.4/checksums.txt",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.3/plugin-linux-amd64",
-          "checksum": "a1576f51485d0b14f2531efdab13652e7d3cb17234ecefd222c8caac300475d5"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.4/plugin-linux-amd64",
+          "checksum": "25633e802155094c674e97a314a33f913e164337bcd74a9e75684b8c748abf34"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.3/plugin-linux-arm64",
-          "checksum": "2b5314993529d1173dac19ad5e17e1dfb486d131961fcab6e4f64c81846a89a4"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.4/plugin-linux-arm64",
+          "checksum": "aff0c85c8e50d3d7ab310133d2827660d51629522332b13183f048db5508711a"
         },
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.3/plugin-darwin-arm64",
-          "checksum": "1ba0b7517f63c95e89fff3dc0dae360e355d1ed53d5c00981100be71e880f773"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/bookwarehouse-v0.5.4/plugin-darwin-arm64",
+          "checksum": "963cad22268671cba207ef685176e30574d9d1dc3a2465849793c434a28e1c53"
         }
       }
     },

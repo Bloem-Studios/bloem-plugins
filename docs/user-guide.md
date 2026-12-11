@@ -131,7 +131,7 @@ and key in its settings, sends a test request, and only then removes the old cop
   three native storage providers (`internal/plugins/bloem_storage_catalog.go`).
 - **Bookwarehouse:** native StorageProvider for EPUB/PDF ebooks, audiobooks, manga and
   comics. Bloem Server
-  admits the listed [0.5.3 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.3)
+  admits the listed [0.5.4 release](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/bookwarehouse-v0.5.4)
   after verifying it; a manually supplied executable needs an exact-artifact approval
   ([how to install Bookwarehouse](bookwarehouse-installation.md)).
 - **Pastime:** watch sync through Silo's `watch_sync_provider.v1`. Pastime at database
