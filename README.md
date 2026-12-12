@@ -42,7 +42,7 @@ of this repository contain only catalog metadata.
 
 Two more are Bloem Studios' builds of other projects' plugins, under the GNU AGPL v3:
 [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.5), from
-Silo's archived Trakt plugin, and [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.2), from
+Silo's archived Trakt plugin, and [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.3), from
 Silo-Community's Sonarr / Radarr requests plugin. Every release of them here carries its
 source archive. Trakt's source is also public at
 [bloem-plugin-watchprovider-trakt](https://github.com/Bloem-Studios/bloem-plugin-watchprovider-trakt),
@@ -95,7 +95,7 @@ flowchart LR
 | [Infinidysk storage 0.1.8](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.8) | Lets a movie or series library (or fallback root) browse and stream files directly from an Infinidysk server over HTTP Range reads, with optional local symlink-tree browsing. | Native storage provider, from the inventory, once the operator pins it | Linux (amd64, arm64), macOS (arm64) |
 | [Bookwarehouse ebook requests 0.1.7](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.7) | Sends approved ebook and audiobook requests to Bookwarehouse. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Audiobook requests 0.1.6](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.6) | Searches AudiobookBay, abook.link and NZBKing for approved audiobook requests and hands one release to qBittorrent or NZBGet. | Ordinary plugin, from the feed | Linux (amd64, arm64) |
-| [Sonarr & Radarr Requests 0.2.2](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.2) | Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
+| [Sonarr & Radarr Requests 0.2.3](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.3) | Sends approved movie and series requests to one or more Radarr and Sonarr servers and reports their downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Switchyard 0.1.1](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-switchyard-v0.1.1) | Routes each tier (HD, 4K) of an approved movie or series request to the Radarr or Sonarr server named by the first matching rule, with rules on any TMDB field, and reports its downloads. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 | [Trakt 0.3.5](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.5) | Syncs each connected profile's watch history, resume points, favourites, watchlist, ratings and dropped shows with its Trakt account, both ways, and scrobbles live playback. | Ordinary plugin, from the feed | Linux (amd64, arm64), macOS (arm64) |
 
@@ -308,7 +308,7 @@ flowchart TD
 | Infinidysk storage 0.1.8 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Bookwarehouse ebook requests 0.1.7 | 3 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
 | Audiobook requests 0.1.6 | 2 | yes | AGPL v3 `LICENSE` and source archive | yes, plus the linux/amd64 manifest |
-| Sonarr & Radarr Requests 0.2.2 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
+| Sonarr & Radarr Requests 0.2.3 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
 | Switchyard 0.1.1 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
 | Trakt 0.3.5 | 3 | yes | AGPL v3 `LICENSE`, `NOTICE` and source archive | yes, plus the linux/amd64 manifest |
 
@@ -373,7 +373,7 @@ the club's ebooks on Bookwarehouse in Bloem, and members to ask for new ones.
 | [Infinidysk storage](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/infinidysk-v0.1.8) | 0.1.8 | Native storage installer; exact-artifact approval (a pin in the host's static approvals) and Infinidysk connection configuration required |
 | [Bookwarehouse ebook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-bookwarehouse-v0.1.7) | 0.1.7 | Plugin catalog; connection and organization policy required, with a native ebook library binding for ebooks or a Bookwarehouse audiobook library for audiobooks |
 | [Audiobook requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-audiobooks-v0.1.6) | 0.1.6 | Plugin catalog; audiobook acquisition connection, download client and audiobook library binding required |
-| [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.2) | 0.2.2 | Plugin catalog; one Radarr or Sonarr server connection per server required |
+| [Sonarr & Radarr Requests](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.3) | 0.2.3 | Plugin catalog; one Radarr or Sonarr server connection per server required |
 | [Switchyard](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-switchyard-v0.1.1) | 0.1.1 | Plugin catalog; a TMDB API key (for rules on TMDB fields) and one Radarr or Sonarr request server per routing target required |
 | [Trakt](https://github.com/Bloem-Studios/bloem-plugins/releases/tag/trakt-v0.3.5) | 0.3.5 | Plugin catalog; a Trakt API app's client ID (and secret, if Trakt issued one), and one device-code sign-in per profile, required |
 
@@ -419,7 +419,7 @@ for releases carrying their source archive), `release_url`, `checksums_url` and 
 | `bloem.storage.infinidysk` | 0.1.8 | 0.30.1 | `native` | `requires_native_approval` |
 | `bloem.requests.bookwarehouse` | 0.1.7 | 0.30.1 | `ordinary` | `requires_connection_and_policy` |
 | `bloem.requests.audiobooks` | 0.1.6 | 0.30.1 | `ordinary` | `requires_connection_and_download_client` |
-| `bloem.requests.arr` | 0.2.2 | 0.30.1 | `ordinary` | `requires_connection` |
+| `bloem.requests.arr` | 0.2.3 | 0.30.1 | `ordinary` | `requires_connection` |
 | `bloem.requests.switchyard` | 0.1.1 | 0.30.0 | `ordinary` | `requires_connection` |
 | `bloem.watchprovider.trakt` | 0.3.5 | 0.30.1 | `ordinary` | `requires_trakt_app` |
 

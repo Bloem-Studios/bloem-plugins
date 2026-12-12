@@ -201,7 +201,7 @@
       "plugin_id": "bloem.requests.arr",
       "display_name": "Sonarr & Radarr Requests",
       "repository_url": "https://github.com/Bloem-Studios/bloem-plugin-requests-arr",
-      "source_version": "0.2.2",
+      "source_version": "0.2.3",
       "sdk_version": "0.30.1",
       "installation_mode": "ordinary",
       "status": "requires_connection",
@@ -212,20 +212,20 @@
       ],
       "license_spdx": "AGPL-3.0-only",
       "source_visibility": "release_archive",
-      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.2",
-      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.2/checksums.txt",
+      "release_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/tag/requests-arr-v0.2.3",
+      "checksums_url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.3/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.2/plugin-darwin-arm64",
-          "checksum": "f3f802085f2e4b98256bb5d3394931abb925e6f50944490016c64a7ac4a44337"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.3/plugin-darwin-arm64",
+          "checksum": "3f4aa1b86c4c45cf3b4e73e30b74abf3969a704bffc98a7d8c75f0b7b8591fde"
         },
         "linux/amd64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.2/plugin-linux-amd64",
-          "checksum": "7384a2f588796400506358fa5984cf9e45810d7883faa41678db3d032ce9d5e6"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.3/plugin-linux-amd64",
+          "checksum": "846ccf17870ed9ec612d28fdf1ae6b90d6a1032206708f4668358468e0577991"
         },
         "linux/arm64": {
-          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.2/plugin-linux-arm64",
-          "checksum": "aca1ad2802a534d7f7bf2cdafffee5bf2b81810b143dcb2176436a372995284c"
+          "url": "https://github.com/Bloem-Studios/bloem-plugins/releases/download/requests-arr-v0.2.3/plugin-linux-arm64",
+          "checksum": "12684ab9bd887ee0194234d09c64caadf811ce81c2af43af9b74d15bd0fdf88a"
         }
       }
     },

@@ -37,7 +37,7 @@ func TestInventoryContainsOnlyCustomPluginsWithExplicitPrerequisites(t *testing.
 		"bloem.requests.audiobooks":    {"bloem-plugin-requests-audiobooks", "0.1.6", "0.30.1", "ordinary", "requires_connection_and_download_client"},
 		"bloem.pastime":                {"bloem-plugin-pastime", "0.5.2", "0.30.1", "ordinary", "requires_connection_and_policy"},
 		"bloem.watchprovider.trakt":    {"bloem-plugin-watchprovider-trakt", "0.3.5", "0.30.1", "ordinary", "requires_trakt_app"},
-		"bloem.requests.arr":           {"bloem-plugin-requests-arr", "0.2.2", "0.30.1", "ordinary", "requires_connection"},
+		"bloem.requests.arr":           {"bloem-plugin-requests-arr", "0.2.3", "0.30.1", "ordinary", "requires_connection"},
 		"bloem.requests.switchyard":    {"bloem-plugin-requests-switchyard", "0.1.1", "0.30.0", "ordinary", "requires_connection"},
 	}
 	for _, p := range inventory.Plugins {
